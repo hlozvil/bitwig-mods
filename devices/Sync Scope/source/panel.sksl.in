@@ -1,0 +1,251 @@
+// Sync Scope plot tile @TILE@ of @TILES@. The tiles side by side make the plot;
+// frame.sksl paints the dark frame behind them and the native controls.
+// Drawing shaders get no theme colours, so the plot uses the colours of
+// Bitwig's own Oscilloscope.
+//
+// audioLow, audioMedium and audioHigh.xyz carry 16 columns (owned plus one
+// neighbour each side) as 8-bit levels, low then high, three per word,
+// already scaled by the display gain in the DSP. The trace fills the range
+// between low and high, interpolated between column centres. Edges are tuned
+// for 1x screens (1080p / 1440p).
+// audioHigh.w = 2 * gainCode + frozen + phase, gainCode = (gain dB + 24) * 20.
+uniform float4 audioLow;
+uniform float4 audioMedium;
+uniform float4 audioHigh;
+
+const float TILE = @TILE@.;
+const float TILES = @TILES@.;
+const float OWNED = @OWNED@.;
+const float COLUMNS = @COLUMNS@.;
+
+const float3 BACKGROUND = float3(.1216);   // #1F1F1F
+const float3 GRID = float3(.1490);         // #262626
+const float3 WHITE = float3(1.);
+const float GUIDE_ALPHA = .13;
+const float LABEL_ALPHA = .55;
+const float CENTRE_ALPHA = .16;
+const float TRACE_ALPHA = .8;
+const float OLD_TRACE_ALPHA = .56;
+
+float lane(float4 lanes, int i) {
+    if (i == 0) return lanes.x;
+    if (i == 1) return lanes.y;
+    if (i == 2) return lanes.z;
+    return lanes.w;
+}
+
+float packedWord(int i) {
+    if (i < 4) return lane(audioLow, i);
+    if (i < 8) return lane(audioMedium, i - 4);
+    return lane(audioHigh, i - 8);
+}
+
+// Low and high level (-1..1) of a global column.
+float2 columnRange(float globalColumn) {
+    float g = clamp(globalColumn, 0., COLUMNS - 1.);
+    float slot = clamp(g - (TILE * OWNED - 1.), 0., OWNED + 1.);
+    float2 range = float2(0.);
+    for (int k = 0; k < 2; k++) {
+        float index = slot * 2. + float(k);
+        float wordIndex = floor(index / 3.);
+        float word = floor(abs(packedWord(int(wordIndex))) + .5);
+        float code = mod(floor(word / exp2((index - wordIndex * 3.) * 8.)), 256.);
+        if (code < .5) return float2(0.);
+        float level = (code - 128.) / 127.;
+        if (k == 0) range.x = level; else range.y = level;
+    }
+    return range;
+}
+
+float hline(float y, float at, float pixel) {
+    return 1. - smoothstep(pixel * .35, pixel * 1.05, abs(y - at));
+}
+
+// Candidate guide levels in dB, top to bottom.
+float candidate(int i) {
+    if (i == 0) return 6.;
+    if (i == 1) return 3.;
+    if (i == 2) return 0.;
+    if (i == 3) return -3.;
+    if (i == 4) return -6.;
+    if (i == 5) return -9.;
+    if (i == 6) return -12.;
+    if (i == 7) return -18.;
+    if (i == 8) return -24.;
+    if (i == 9) return -30.;
+    if (i == 10) return -36.;
+    if (i == 11) return -48.;
+    return -60.;
+}
+
+// ---- Stroke font: digits, '-' (10) and '+' (11) in a 0.6 x 1 em box, y down.
+float seg(float2 p, float2 a, float2 b) {
+    float2 pa = p - a;
+    float2 ba = b - a;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.);
+    return length(pa - ba * h);
+}
+
+float ring(float2 p, float2 c, float2 r) {
+    float2 q = (p - c) / r;
+    return abs(length(q) - 1.) * min(r.x, r.y);
+}
+
+float glyph(float code, float2 p) {
+    float d = 9.;
+    if (code < .5) {
+        d = ring(p, float2(.3, .5), float2(.25, .46));
+    } else if (code < 1.5) {
+        d = min(seg(p, float2(.12, .2), float2(.34, .04)), seg(p, float2(.34, .04), float2(.34, .96)));
+    } else if (code < 2.5) {
+        d = seg(p, float2(.06, .24), float2(.13, .09));
+        d = min(d, seg(p, float2(.13, .09), float2(.3, .04)));
+        d = min(d, seg(p, float2(.3, .04), float2(.47, .09)));
+        d = min(d, seg(p, float2(.47, .09), float2(.54, .25)));
+        d = min(d, seg(p, float2(.54, .25), float2(.48, .42)));
+        d = min(d, seg(p, float2(.48, .42), float2(.06, .96)));
+        d = min(d, seg(p, float2(.06, .96), float2(.56, .96)));
+    } else if (code < 3.5) {
+        d = seg(p, float2(.07, .1), float2(.2, .04));
+        d = min(d, seg(p, float2(.2, .04), float2(.39, .04)));
+        d = min(d, seg(p, float2(.39, .04), float2(.52, .13)));
+        d = min(d, seg(p, float2(.52, .13), float2(.52, .32)));
+        d = min(d, seg(p, float2(.52, .32), float2(.39, .46)));
+        d = min(d, seg(p, float2(.39, .46), float2(.2, .47)));
+        d = min(d, seg(p, float2(.39, .46), float2(.54, .58)));
+        d = min(d, seg(p, float2(.54, .58), float2(.55, .79)));
+        d = min(d, seg(p, float2(.55, .79), float2(.42, .94)));
+        d = min(d, seg(p, float2(.42, .94), float2(.2, .96)));
+        d = min(d, seg(p, float2(.2, .96), float2(.06, .88)));
+    } else if (code < 4.5) {
+        d = seg(p, float2(.43, .96), float2(.43, .04));
+        d = min(d, seg(p, float2(.43, .04), float2(.04, .7)));
+        d = min(d, seg(p, float2(.04, .7), float2(.58, .7)));
+    } else if (code < 5.5) {
+        d = seg(p, float2(.52, .04), float2(.12, .04));
+        d = min(d, seg(p, float2(.12, .04), float2(.08, .45)));
+        d = min(d, seg(p, float2(.08, .45), float2(.26, .39)));
+        d = min(d, seg(p, float2(.26, .39), float2(.45, .43)));
+        d = min(d, seg(p, float2(.45, .43), float2(.55, .58)));
+        d = min(d, seg(p, float2(.55, .58), float2(.55, .8)));
+        d = min(d, seg(p, float2(.55, .8), float2(.42, .94)));
+        d = min(d, seg(p, float2(.42, .94), float2(.21, .96)));
+        d = min(d, seg(p, float2(.21, .96), float2(.06, .88)));
+    } else if (code < 6.5) {
+        d = ring(p, float2(.31, .7), float2(.24, .26));
+        d = min(d, seg(p, float2(.5, .08), float2(.35, .03)));
+        d = min(d, seg(p, float2(.35, .03), float2(.17, .09)));
+        d = min(d, seg(p, float2(.17, .09), float2(.08, .3)));
+        d = min(d, seg(p, float2(.08, .3), float2(.07, .7)));
+    } else if (code < 7.5) {
+        d = seg(p, float2(.05, .04), float2(.56, .04));
+        d = min(d, seg(p, float2(.56, .04), float2(.22, .96)));
+    } else if (code < 8.5) {
+        d = min(ring(p, float2(.3, .26), float2(.21, .22)), ring(p, float2(.3, .72), float2(.25, .24)));
+    } else if (code < 9.5) {
+        d = ring(p, float2(.29, .3), float2(.24, .26));
+        d = min(d, seg(p, float2(.53, .3), float2(.52, .7)));
+        d = min(d, seg(p, float2(.52, .7), float2(.43, .91)));
+        d = min(d, seg(p, float2(.43, .91), float2(.25, .97)));
+        d = min(d, seg(p, float2(.25, .97), float2(.1, .92)));
+    } else if (code < 10.5) {
+        d = seg(p, float2(.1, .6), float2(.5, .6));
+    } else {
+        d = min(seg(p, float2(.06, .6), float2(.54, .6)), seg(p, float2(.3, .36), float2(.3, .84)));
+    }
+    return d;
+}
+
+// Coverage of the label for `level` dB, right-aligned at `right`, cap top at `top`, height `em` px.
+float label(float2 p, float right, float top, float level, float em) {
+    float magnitude = abs(level);
+    float signs = level == 0. ? 0. : 1.;
+    float digits = magnitude >= 10. ? 2. : 1.;
+    float count = signs + digits;
+    float advance = .74;
+    float left = right - (count * advance - .14) * em;
+    float2 q = (p - float2(left, top)) / em;
+    if (q.x < -.2 || q.y < -.2 || q.y > 1.2 || q.x > count * advance + .1) return 0.;
+    float index = clamp(floor((q.x + .07) / advance), 0., count - 1.);
+    float2 local = q - float2(index * advance, 0.);
+    float code;
+    if (index < signs - .5) {
+        code = level < 0. ? 10. : 11.;
+    } else {
+        float position = index - signs;
+        code = (digits > 1.5 && position < .5) ? floor(magnitude / 10.) : mod(magnitude, 10.);
+    }
+    float stroke = max(.06, .5 / em);
+    float d = glyph(code, local);
+    return 1. - smoothstep(stroke - .6 / em, stroke + .6 / em, d);
+}
+
+half4 main(float2 fragCoord) {
+    float tileW = iResolution.x;
+    float height = iResolution.y;
+    float totalW = tileW * TILES;
+    float2 p = float2(TILE * tileW + fragCoord.x, fragCoord.y);   // plot pixels
+    float gx = p.x / totalW;
+    float y = 1. - 2. * p.y / height;
+    float pixelY = 2. / max(height, 1.);
+    float pixelX = 1. / max(totalW, 1.);
+
+    float info = audioHigh.w;
+    float whole = floor(info);
+    float phase = clamp(info - whole, 0., 1.);
+    bool live = audioLow.x > .5;
+    float gainDb = live ? floor(whole * .5) / 20. - 24. : 0.;
+
+    float3 colour = BACKGROUND;
+
+    // Beat grid and plot outline in the native line colour.
+    float minor = abs(fract(gx * 16. + .5) - .5) / 16.;
+    float major = abs(fract(gx * 4. + .5) - .5) / 4.;
+    float grid = max(1. - smoothstep(pixelX * .4, pixelX * 1.1, minor),
+                     1. - smoothstep(pixelX * .4, pixelX * 1.1, major));
+    grid = max(grid, 1. - smoothstep(pixelY * .4, pixelY * 1.1, 1. - abs(y)));
+    colour = mix(colour, GRID, grid);
+    colour = mix(colour, WHITE, hline(y, 0., pixelY) * CENTRE_ALPHA);
+
+    // Level guides in dB for the current gain; skip those off screen or too close.
+    float em = clamp(height * .045, 9., 24.);
+    float lastAmplitude = 10.;
+    for (int i = 0; i < 13; i++) {
+        float level = candidate(i);
+        float amplitude = exp((level + gainDb) * .1151292546);
+        if (amplitude <= 1.0001 && amplitude >= .2 && lastAmplitude - amplitude >= .15) {
+            lastAmplitude = amplitude;
+            colour = mix(colour, WHITE, (hline(y, amplitude, pixelY) + hline(y, -amplitude, pixelY)) * GUIDE_ALPHA);
+            float textRight = totalW - .5 * em;
+            float upper = (1. - amplitude) * .5 * height + .35 * em;
+            float lower = (1. + amplitude) * .5 * height - 1.35 * em;
+            float text = max(label(p, textRight, upper, level, em), label(p, textRight, lower, level, em));
+            colour = mix(colour, WHITE, text * LABEL_ALPHA);
+        }
+    }
+
+    // Waveform: fill between the low and high envelopes, interpolated between
+    // column centres, at least about one pixel thick.
+    float cc = gx * COLUMNS - .5;
+    float c0 = floor(cc);
+    float f = cc - c0;
+    float2 a = columnRange(c0);
+    float2 b = columnRange(c0 + 1.);
+    float low = mix(a.x, b.x, f);
+    float high = mix(a.y, b.y, f);
+    // Close the vertical gap when neighbouring ranges do not overlap.
+    float edge = 1. - abs(f - .5) * 2.;
+    float gapLow = min(a.y, b.y);
+    float gapHigh = max(a.x, b.x);
+    if (gapHigh > gapLow) {
+        low = min(low, mix(low, gapLow, edge));
+        high = max(high, mix(high, gapHigh, edge));
+    }
+    float lowPx = (1. - high) * .5 * height;
+    float highPx = (1. - low) * .5 * height;
+    float centre = .5 * (lowPx + highPx);
+    float extent = max(.5 * (highPx - lowPx), .55);
+    float coverage = 1. - smoothstep(extent - .5, extent + .5, abs(p.y - centre));
+    colour = mix(colour, WHITE, coverage * (gx <= phase ? TRACE_ALPHA : OLD_TRACE_ALPHA));
+    return half4(half3(colour), 1.);
+}

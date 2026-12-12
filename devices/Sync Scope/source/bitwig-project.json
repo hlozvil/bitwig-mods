@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "projectId": "hlozvil.sync-scope",
+  "name": "Sync Scope",
+  "surface": "device",
+  "target": {
+    "bitwigVersion": "6.1.7",
+    "platform": "macos-arm64"
+  },
+  "identity": {
+    "uuid": "f9d24908-c08a-5a1d-a4d4-f4485e33bf96",
+    "creator": "hlozvil",
+    "category": "Analysis"
+  },
+  "presentation": {
+    "type": "audio-fx",
+    "description": "Tempo-synced waveform scope. Audio passes through unchanged."
+  },
+  "sources": {
+    "nitro": [
+      "scope_tile.nitro.in",
+      "passthrough.nitro"
+    ],
+    "sksl": [
+      "panel.sksl.in"
+    ]
+  },
+  "adapter": {
+    "type": "external-builder",
+    "argv": [
+      "python",
+      "{workspace}/build.py",
+      "--output",
+      "{output}"
+    ]
+  },
+  "output": {
+    "path": "build/macos-6.1.7/Sync Scope.bwdevice",
+    "libraryPath": "My Devices/Sync Scope.bwdevice"
+  }
+}

@@ -1,0 +1,11 @@
+component sync_scope_thru
+{
+   audio_inport f32<2> in;
+   audio_outport f32<2> out;
+
+   process
+   {
+      f32<2> frame = in;
+      out = frame;
+   }
+}

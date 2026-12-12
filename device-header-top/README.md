@@ -10,3 +10,7 @@ Ableton-style device title bars:
 - Built for Bitwig 6.1.7 on macOS.
 
 Disabling the mod restores Bitwig's original layout.
+
+## Known issue
+
+On narrow native devices the title bar ends up wider than the device itself. It only happens with narrow devices, and it goes away once the device's modulation panel is opened.

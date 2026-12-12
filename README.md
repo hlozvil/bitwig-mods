@@ -1,1 +1,74 @@
 # bitwig-mods
+
+Mods, devices and themes for Bitwig Studio by hlozvil, made for [Patchbay](https://github.com/shaboogen-dev/Patchbay), the mod loader, and installable with [Patchbay Launcher](https://github.com/arius77R/patchbay-launcher). Unofficial.
+
+Everything here was built and tested on Bitwig Studio 6.1.7 on macOS.
+
+## Install with Patchbay Launcher
+
+Everything comes from this one repository. Patchbay Launcher keeps mods, devices and themes as separate lists, so the repository is added once per list:
+
+1. Close Bitwig and the Patchbay window.
+2. In Patchbay Launcher, open **Sources → Active** and add `hlozvil/bitwig-mods` three times:
+   - as a **Mods** source,
+   - as a **Devices** source, folder `devices`,
+   - as a **Themes** source, folder `themes`.
+3. Press **Refresh**. The mod shows up under **Mods**, Sync Scope under **Devices** and the theme under **Themes**.
+4. Start Patchbay and press **Load**.
+
+Add only the lists you want: a Themes source alone gives you the theme and nothing else.
+
+## Mods
+
+| Mod | What it does |
+| --- | --- |
+| [Devices: Title Bar on Top](device-header-top) | Ableton-style device title bars: on top while a device is expanded, down its left side while it is collapsed. |
+
+### Devices: Title Bar on Top
+
+![Devices: Title Bar on Top](device-header-top/demo.gif)
+
+- When a device is expanded, its title bar sits on top, horizontally: power and the preset folder on the left, then the device name, and the window, modulation and other buttons on the right.
+- When a device is collapsed, the bar goes back down the left side, vertically, as in Bitwig.
+- The device area grows by the height of the bar, so device content is not cut off at the bottom.
+
+**Known issue:** on narrow native devices the title bar ends up wider than the device itself. It only happens with narrow devices, and it goes away once the device's modulation panel is opened.
+
+Disabling the mod restores Bitwig's original layout. Mod ID: `device-header-top`. Download: [Releases](https://github.com/hlozvil/bitwig-mods/releases).
+
+## Devices
+
+Devices need Patchbay's **Framework: Nitro Devices**.
+
+| Device | Type | What it does |
+| --- | --- | --- |
+| [Sync Scope](devices/Sync%20Scope/Bitwig-6.1.7/Sync%20Scope.bwdevice) | Audio FX | Tempo-synced waveform scope that lives in the device chain. Audio passes through unchanged. |
+
+### Sync Scope
+
+![Sync Scope](previews/sync-scope.png)
+
+- **Sync**: one sweep per 1, 1/2 or 1/4 note, aligned to the bar.
+- **Gain**: display gain from -24 to +24 dB (waveform height only).
+- **Freeze**: holds the picture; Gain still rescales it.
+- Level guides in dB follow the Gain setting. Older parts of the sweep are drawn dimmer.
+
+After an update, delete the device from the track and insert it again. The Nitro DSP, the SkSL panel and the build script are in [devices/Sync Scope/source](devices/Sync%20Scope/source).
+
+Without the launcher: put `Sync Scope.bwdevice` in a folder listed under **Tools → Device Folders** in Patchbay, press **Load** and search for "Sync Scope" in Bitwig's device browser.
+
+## Themes
+
+Themes need Patchbay's **Framework: Themes** (the launcher turns it on when you pick a theme).
+
+| Theme | What it looks like |
+| --- | --- |
+| [Minimal Medium Dark](themes/Minimal%20Medium%20Dark) | A quieter medium-dark Bitwig: grey panels with a yellow accent. |
+
+### Minimal Medium Dark
+
+![Minimal Medium Dark](themes/Minimal%20Medium%20Dark/preview.png)
+
+In Patchbay Launcher, open **Themes**, install **Minimal Medium Dark** and press **Use this theme**.
+
+Without the launcher: copy the `Minimal Medium Dark` folder into Patchbay's `components` folder and pick the theme in Patchbay.

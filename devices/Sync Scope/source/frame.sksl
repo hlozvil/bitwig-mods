@@ -1,0 +1,8 @@
+// Sync Scope frame: the dark rounded box behind the plot and the native
+// controls, as in Bitwig's Oscilloscope (#1F1F1F on the device panel).
+half4 main(float2 fragCoord) {
+    float radius = max(4., iResolution.y * .02);
+    float2 inner = clamp(fragCoord, float2(radius), iResolution.xy - radius);
+    float inside = 1. - smoothstep(radius - .75, radius + .75, length(fragCoord - inner));
+    return half4(half3(.1216) * half(inside), half(inside));
+}

@@ -1,0 +1,155 @@
+component scope_tile_@TILE@
+{
+   audio_inport f32<2> in;
+   value_inport bool transport_playing;
+   audio_inport f64 beat_time;
+   audio_inport f32 beats_per_frame;
+   value_inport i32 division = 0;
+   audio_inport f32 gain_db = 0;
+   value_inport bool freeze = false;
+
+   audio_outport f32<4> lanes_low;
+   audio_outport f32<4> lanes_mid;
+   audio_outport f32<4> lanes_high;
+
+   // This core owns columns @FIRST@ to @LAST@ of the @COLUMNS@-column plot and
+   // carries one neighbour column on each side for interpolation in the shader.
+   // Columns keep their raw (pre-gain) low and high sample, so the gain
+   // rescales the whole picture at once, frozen or not. Every PUBLISH_FRAMES
+   // frames they are packed as 8-bit levels (low, high), three per word.
+   const i32 TILE = @TILE@;
+   const i32 OWNED = @OWNED@;
+   const i32 SLOTS = @SLOTS@;
+   const i32 COLUMNS = @COLUMNS@;
+   const i32 PUBLISH_FRAMES = 64;
+   const i32 MAGIC = 1935896902;
+   const f64 EPSILON = 0.000000001;
+   const f32 DB_TO_LOG = 0.115129255;
+
+   i32 runtime_magic = 0;
+@STATE@
+   i32 last_column = -1;
+   i32 last_division = -1;
+   i32 publish_countdown = 0;
+   bool was_playing = false;
+   f64 previous_host_beat = 0;
+   f64 clock = 0;
+   f32 phase_out = 0;
+
+   void clearColumns()
+   {
+@CLEAR@
+      last_column = -1;
+      publish_countdown = 0;
+   }
+
+   void updateSlot(i32 slot, f32 sample, bool fresh)
+   {
+@UPDATE@
+   }
+
+   // Level code 1..255 with 128 at zero. Code 0 means "no data".
+   i32 levelCode(f32 sample)
+   {
+      f32 bounded = fmax(-1.0, fmin(1.0, sample));
+      i32 code = cast(floor(bounded * 127.0 + 128.5), i32);
+      return code < 1 ? 1 : (code > 255 ? 255 : code);
+   }
+
+   reset
+   {
+      clearColumns();
+      was_playing = false;
+      previous_host_beat = 0;
+      clock = 0;
+      last_division = -1;
+      runtime_magic = 0;
+   }
+
+   process
+   {
+      if (runtime_magic != MAGIC)
+      {
+         clearColumns();
+         was_playing = false;
+         clock = 0;
+         last_division = -1;
+         runtime_magic = MAGIC;
+      }
+
+      // Follow the host beat position while playing. The host can hold the
+      // value for a whole block, so advance by beats_per_frame in between.
+      // When stopped, keep running at the current tempo.
+      f64 increment = cast(beats_per_frame, f64);
+      if (increment <= 0.0)
+         increment = 2.0 / cast(EC.samplerate, f64);
+      bool playing = transport_playing;
+      if (playing)
+      {
+         if (!was_playing || fabs(beat_time - previous_host_beat) > EPSILON)
+            clock = beat_time;
+         else
+            clock += increment;
+      }
+      else
+         clock += increment;
+      was_playing = playing;
+      previous_host_beat = beat_time;
+
+      i32 selected = division < 0 ? 0 : (division > 2 ? 2 : division);
+      if (selected != last_division)
+      {
+         clearColumns();
+         last_division = selected;
+      }
+      f64 window = 4.0 / cast(1 << selected, f64);
+      f64 cycles = clock / window;
+      f64 phase = cycles - floor(cycles);
+
+      bool frozen = freeze;
+      if (!frozen)
+      {
+         i32 column = cast(floor(phase * cast(COLUMNS, f64)), i32);
+         column = column < 0 ? 0 : (column > COLUMNS - 1 ? COLUMNS - 1 : column);
+         f32<2> frame = in;
+         f32 sample = (frame[0] + frame[1]) * 0.5;
+         i32 slot = column - (TILE * OWNED - 1);
+         if (slot >= 0 && slot < SLOTS)
+            updateSlot(slot, sample, column != last_column);
+         last_column = column;
+         phase_out = fmin(cast(phase, f32), 0.9998);
+      }
+
+      publish_countdown -= 1;
+      if (publish_countdown <= 0)
+      {
+         publish_countdown = PUBLISH_FRAMES;
+         f32 gain_value = fmax(-24.0, fmin(24.0, gain_db));
+         f32 gain = exp(gain_value * DB_TO_LOG);
+@PACK@
+         i32 gain_code = cast(floor((gain_value + 24.0) * 20.0 + 0.5), i32);
+         f32 info = cast(gain_code * 2 + (frozen ? 1 : 0), f32) + phase_out;
+         f32<4> low_lanes = 0;
+         low_lanes[0] = cast(w0, f32);
+         low_lanes[1] = cast(w1, f32);
+         low_lanes[2] = cast(w2, f32);
+         low_lanes[3] = cast(w3, f32);
+         f32<4> mid_lanes = 0;
+         mid_lanes[0] = cast(w4, f32);
+         mid_lanes[1] = cast(w5, f32);
+         mid_lanes[2] = cast(w6, f32);
+         mid_lanes[3] = cast(w7, f32);
+         f32<4> high_lanes = 0;
+         high_lanes[0] = cast(w8, f32);
+         high_lanes[1] = cast(w9, f32);
+         high_lanes[2] = cast(w10, f32);
+         high_lanes[3] = info;
+         held_low = low_lanes;
+         held_mid = mid_lanes;
+         held_high = high_lanes;
+      }
+      lanes_low = held_low;
+      lanes_mid = held_mid;
+      lanes_high = held_high;
+   }
+}
