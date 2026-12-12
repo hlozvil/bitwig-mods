@@ -4,7 +4,7 @@
     "id": "device-header-top",
     "name": "Device: Title Bar on Top",
     "area": "Device",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "author": "hlozvil",
     "description": "Ableton-style device title bars: on top while a device is expanded, down its left side while it is collapsed",
     "documentation": "readme"
@@ -16,7 +16,7 @@
   },
   "helper": {
     "jar": "helper.jar",
-    "class": "com.fabian.mods.deviceheadertop.DeviceHeaderTop"
+    "class": "com.hlozvil.mods.deviceheadertop.DeviceHeaderTop"
   },
   "targets": {
     "ymy.build": {
