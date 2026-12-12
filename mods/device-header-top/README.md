@@ -1,12 +1,12 @@
 # Device: Title Bar on Top
 
-Barras de título de los devices al estilo de Ableton:
+Ableton-style device title bars:
 
-- Con el device desplegado, la barra va encima, en horizontal. A la izquierda quedan el encendido y la carpeta de presets, después el nombre, y a la derecha la ventana, la modulación y el resto de botones.
-- Con el device plegado, la barra vuelve a la izquierda, en vertical, como en Bitwig.
-- La zona de devices crece lo que mide la barra, para que el contenido no se corte por abajo.
+- When a device is expanded, its title bar sits on top, horizontally. Power and the preset folder are on the left, then the device name, and on the right the window, modulation and other buttons.
+- When a device is collapsed, the bar goes back down the left side, vertically, as in Bitwig.
+- The device area grows by the height of the bar, so device content is not cut off at the bottom.
 
 - Mod ID: `device-header-top`
-- Hecho para Bitwig 6.1.7, macOS.
+- Built for Bitwig 6.1.7 on macOS.
 
-Al desactivar el mod vuelve la disposición original de Bitwig.
+Disabling the mod restores Bitwig's original layout.
