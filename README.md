@@ -23,6 +23,7 @@ Add only the lists you want: a Themes source alone gives you the theme and nothi
 | Mod | What it does |
 | --- | --- |
 | [Devices: Title Bar on Top](device-header-top) | Ableton-style device title bars: on top while a device is expanded, down its left side while it is collapsed. |
+| [Arranger: Pinned Master Track](arranger-master-pinned) | Ableton-style master track: always visible at the bottom of the arranger while the other tracks scroll above it. |
 
 ### Devices: Title Bar on Top
 
@@ -35,6 +36,17 @@ Add only the lists you want: a Themes source alone gives you the theme and nothi
 **Known issue:** on narrow native devices the title bar ends up wider than the device itself. It only happens with narrow devices, and it goes away once the device's modulation panel is opened.
 
 Disabling the mod restores Bitwig's original layout. Mod ID: `device-header-top`. Download: [Releases](https://github.com/hlozvil/bitwig-mods/releases).
+
+### Arranger: Pinned Master Track
+
+![Arranger: Pinned Master Track](arranger-master-pinned/demo.gif)
+
+- The master track stays at the bottom of the arranger and is always visible, whichever way you scroll.
+- The other tracks scroll above it, the same way they scroll under the project track at the top.
+- Track headers and track timelines move together, so the master's row stays aligned with its lane.
+- Selecting the master, which makes it taller, does not force the window to grow. In a very short window the master is cut off at the bottom instead.
+
+Disabling the mod restores Bitwig's original layout. Mod ID: `arranger-master-pinned`. Download: [Releases](https://github.com/hlozvil/bitwig-mods/releases).
 
 ## Devices
 

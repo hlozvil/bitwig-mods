@@ -1,0 +1,50 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "arranger-master-pinned",
+    "name": "Arranger: Pinned Master Track",
+    "area": "Arranger",
+    "version": "0.1.1",
+    "author": "hlozvil",
+    "description": "Ableton-style master track in the arranger: always visible at the bottom while the other tracks scroll above it",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.hlozvil.mods.arrangermasterpinned.ArrangerMasterPinned"
+  },
+  "targets": {
+    "column.build": {
+      "kind": "method",
+      "owner": "aGj",
+      "name": "MgQ",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/uVN;LaZJ;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "pin-master",
+      "target": "column.build",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "columnBuilt",
+        "descriptor": "(LaGj;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
