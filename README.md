@@ -50,6 +50,10 @@ Disabling the mod restores Bitwig's original layout. Mod ID: `arranger-master-pi
 
 ### Browser: Categories Sidebar
 
+![Browser: Categories Sidebar, Show in Browser](browser-sidebar/demo.gif)
+
+<img src="browser-sidebar/preview.png" alt="Browser: Categories Sidebar with a location open as a folder tree" width="374">
+
 - A sidebar beside Bitwig's side browser, as in Ableton: **Collections** (Favorites and your collections), **Categories** (Bitwig's own instruments, audio FX and note FX apart from plug-ins, plug-ins by vendor, presets, clips, samples and the rest) and **Locations** (packages, My Library, your folders and the disk).
 - Bitwig's search field, filters, results and details stay as they are, and work inside the chosen row.
 - Choosing a location shows it as one tree of folders and files, as Ableton's Places do. Choosing a file previews it, and plays it when Bitwig's Auto-play is on.

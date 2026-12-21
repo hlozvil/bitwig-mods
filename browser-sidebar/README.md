@@ -2,6 +2,10 @@
 
 An Ableton-style sidebar for Bitwig's side browser: what you browse is chosen in a list on the left, sorted by what things are, instead of everything mixed together and told apart by colour. The search field, the filters, the results and the details pane are Bitwig's own and work as always.
 
+![Show in Browser](demo.gif)
+
+<img src="preview.png" alt="The sidebar with a location open as a folder tree" width="374">
+
 - Mod ID: `browser-sidebar`
 - Needs **Framework: Browser** (`browser-framework`) 0.3.0-dev.1 or later and its own prerequisite, **Framework: Settings**, and **Framework: Actions and Menus** (`action-menu-composition-framework`) 0.8.0-dev.1 or later for Show in Browser.
 - Written against Bitwig 6.1.4's names. Prepared with Patchbay's loader for Bitwig 6.1.7 on macOS.
