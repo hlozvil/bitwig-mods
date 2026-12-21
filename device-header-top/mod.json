@@ -4,7 +4,7 @@
     "id": "device-header-top",
     "name": "Devices: Title Bar on Top",
     "area": "Device",
-    "version": "0.2.2",
+    "version": "0.3.1",
     "author": "hlozvil",
     "description": "Ableton-style device title bars: on top while a device is expanded, down its left side while it is collapsed",
     "documentation": "readme"

@@ -24,6 +24,7 @@ Add only the lists you want: a Themes source alone gives you the theme and nothi
 | --- | --- |
 | [Devices: Title Bar on Top](device-header-top) | Ableton-style device title bars: on top while a device is expanded, down its left side while it is collapsed. |
 | [Arranger: Pinned Master Track](arranger-master-pinned) | Ableton-style master track: always visible at the bottom of the arranger while the other tracks scroll above it. |
+| [Browser: Categories Sidebar](browser-sidebar) | Ableton-style browser sidebar (Collections, Categories, Locations), locations as one folder tree, and Show in Browser on audio clips. |
 
 ### Devices: Title Bar on Top
 
@@ -32,8 +33,7 @@ Add only the lists you want: a Themes source alone gives you the theme and nothi
 - When a device is expanded, its title bar sits on top, horizontally: power and the preset folder on the left, then the device name, and the window, modulation and other buttons on the right.
 - When a device is collapsed, the bar goes back down the left side, vertically, as in Bitwig.
 - The device area grows by the height of the bar, so device content is not cut off at the bottom.
-
-**Known issue:** on narrow native devices the title bar ends up wider than the device itself. It only happens with narrow devices, and it goes away once the device's modulation panel is opened.
+- Narrow devices, whose controls are narrower than the title bar, open with their modulators showing (as Bitwig already does for some devices), so the device is as wide as its bar. This happens once per device; modulators closed by hand stay closed. If a device is still narrower than its bar, its controls are centred under it.
 
 Disabling the mod restores Bitwig's original layout. Mod ID: `device-header-top`. Download: [Releases](https://github.com/hlozvil/bitwig-mods/releases).
 
@@ -47,6 +47,16 @@ Disabling the mod restores Bitwig's original layout. Mod ID: `device-header-top`
 - Selecting the master, which makes it taller, does not force the window to grow. In a very short window the master is cut off at the bottom instead.
 
 Disabling the mod restores Bitwig's original layout. Mod ID: `arranger-master-pinned`. Download: [Releases](https://github.com/hlozvil/bitwig-mods/releases).
+
+### Browser: Categories Sidebar
+
+- A sidebar beside Bitwig's side browser, as in Ableton: **Collections** (Favorites and your collections), **Categories** (Bitwig's own instruments, audio FX and note FX apart from plug-ins, plug-ins by vendor, presets, clips, samples and the rest) and **Locations** (packages, My Library, your folders and the disk).
+- Bitwig's search field, filters, results and details stay as they are, and work inside the chosen row.
+- Choosing a location shows it as one tree of folders and files, as Ableton's Places do. Choosing a file previews it, and plays it when Bitwig's Auto-play is on.
+- **Show in Browser:** right-click an audio clip or event whose sample is in My Library or one of your folders, and the browser goes to that location with the tree open down to the sample, selected and centred.
+- Drag the divider to the left for a compact sidebar with icons only.
+
+Turn it on in Settings → **Mods** → **Browser** → **Browser view: Categories Sidebar**. Needs Patchbay's **Framework: Browser** and **Framework: Actions and Menus**. Mod ID: `browser-sidebar`. Download: [Releases](https://github.com/hlozvil/bitwig-mods/releases).
 
 ## Devices
 

@@ -1,0 +1,428 @@
+C	B3S
+C	Cal
+C	DC
+C	EE
+C	EX
+C	FB
+C	FE
+C	Fq
+C	Fz
+C	GK
+C	GT
+C	Gt
+C	ICh
+C	Ihc
+C	JA
+C	Jp
+C	KIt
+C	Km
+C	LB
+C	LIX
+C	LJt
+C	M22
+C	Ngc
+C	OO
+C	Or
+C	Ou
+C	Ov
+C	PIR
+C	Ph
+C	Pi
+C	SbG
+C	TWN
+C	VB
+C	VF
+C	VG
+C	VH
+C	VI
+C	VK
+C	VN
+C	VR
+C	VT
+C	VW
+C	VY
+C	Vp
+C	Vu
+C	WF
+C	WG
+C	WI
+C	Wc
+C	Wf
+C	Wg
+C	Wi
+C	Wix
+C	Wl
+C	Wo
+C	XEs
+C	XIF
+C	aBW
+C	aCU
+C	akZ
+C	bbh
+C	big
+C	bj
+C	c2W
+C	cBP
+C	cCA
+C	cCD
+C	cCM
+C	cCV
+C	cDd
+C	cFV
+C	com/bitwig/base/geom/IBe
+C	com/bitwig/base/io/z2y
+C	com/bitwig/flt/app/CHR
+C	com/bitwig/flt/document/core/master/qjn
+C	com/bitwig/flt/packaging/core/gJi
+C	com/bitwig/flt/packaging/manager/BZG
+C	com/bitwig/flt/packaging/manager/hgq
+C	com/bitwig/flt/prefs/cEc
+C	com/bitwig/flt/prefs/dWm
+C	com/bitwig/flt/prefs/kHn
+C	com/bitwig/flt/prefs/zbI
+C	com/bitwig/flt/widget/theme/Rzi
+C	com/bitwig/flt/widget/theme/gJi
+C	com/bitwig/ramona/core/brd
+C	dJV
+C	dKW
+C	dSK
+C	dTA
+C	dVU
+C	dVx
+C	dVz
+C	dWb
+C	dWf
+C	dXA
+C	dXp
+C	dmQ
+C	dmX
+C	dnF
+C	dol
+C	dpN
+C	dqT
+C	dqW
+C	duY
+C	dut
+C	dve
+C	eeY
+C	eff
+C	eiH
+C	eiy
+C	ejt
+C	elG
+C	emG
+C	emL
+C	emO
+C	emR
+C	emS
+C	emX
+C	emb
+C	emc
+C	emu
+C	enp
+C	eoV
+C	foz
+C	iW2
+C	kbG
+C	kyI
+C	la1
+C	ocL
+C	omW
+C	pAe
+C	pBi
+C	pCi
+C	pPb
+C	qD
+C	qF
+C	r3s
+C	rMe
+C	ruA
+C	sO3
+C	sTA
+C	svm
+C	ui
+C	vjp
+C	zT
+C	ztR
+F	Fq	MRY	Lc2W;	Fq
+F	PIR	cfM	LPIR;	PIR
+F	Wo	FzB	LWo;	Wo
+F	Wo	Hnt	LWo;	Wo
+F	aBW	RDJ	LdmX;	aBW
+F	aCU	MIO	LakZ;	aCU
+F	bbh	i_	Lbbh;	bbh
+F	cCD	FzB	LpCi;	cCD
+F	cCV	TMF	LcCD;	cCV
+F	cCV	TtY	LKm;	cCV
+F	cCV	fJR	Z	cCV
+F	cCV	hUR	LdVz;	cCV
+F	cCV	lYc	LcCM;	cCV
+F	cCV	wGc	LcDd;	cCV
+F	cFV	ERO	LcCV;	cFV
+F	cFV	dnz	LcDd;	cFV
+F	com/bitwig/base/geom/IBe	MRY	Lcom/bitwig/base/geom/IBe;	com/bitwig/base/geom/IBe
+F	com/bitwig/base/geom/IBe	cfM	Lcom/bitwig/base/geom/IBe;	com/bitwig/base/geom/IBe
+F	com/bitwig/flt/prefs/zbI	cfM	Lcom/bitwig/flt/prefs/zbI;	com/bitwig/flt/prefs/zbI
+F	dVx	MRY	LdVx;	dVx
+F	dVx	cfM	LdVx;	dVx
+F	emc	MRY	Lemc;	emc
+F	emc	cfM	Lemc;	emc
+F	iW2	cfM	LiW2;	iW2
+F	qD	Hnt	LqD;	qD
+F	qD	IwV	LqD;	qD
+F	qD	MRY	LqD;	qD
+F	qD	cfM	LqD;	qD
+F	qF	Hnt	LqF;	qF
+F	qF	MRY	LqF;	qF
+F	qF	cfM	LqF;	qF
+M	EE	BBT	()Lcom/bitwig/ramona/core/brd;	EN
+M	EE	E1b	()Ljava/util/List;	EE
+M	EE	MJs	()LGK;	EN
+M	EE	RDJ	()LGt;	EN
+M	EE	UNj	()LEE;	EE
+M	EE	cfM	(Ljava/lang/Runnable;)V	EE
+M	EE	qm	()Lcom/bitwig/ramona/core/brd;	EN
+M	EE	sut	()Lcom/bitwig/ramona/core/brd;	EN
+M	EX	FzB	(Ljava/io/File;)Ljava/lang/String;	EX
+M	EX	MJ	()Ljava/io/File;	EX
+M	EX	NC	()Ljava/util/List;	EX
+M	EX	Scv	()Ljava/lang/String;	Fa
+M	EX	iHb	()Ljava/lang/String;	EX
+M	FB	cfM	(Ljava/lang/String;Ljava/util/Set;LkyI;)LM22;	FB
+M	FB	cfM	(Ljava/util/function/Consumer;LqD;)V	FB
+M	Fq	cfM	(Ljava/lang/Runnable;)V	Fq
+M	Fz	<init>	()V	Fz
+M	GT	IwV	()Ljava/lang/String;	GU
+M	GT	UNj	()Z	GT
+M	GT	tp2	()LVT;	GT
+M	ICh	SQN	()LkbG;	St
+M	JA	JqA	()LzT;	JA
+M	JA	tB1	()LFE;	JA
+M	Jp	Bpn	()LEE;	Jp
+M	Jp	FzB	(Lfoz;)V	JA
+M	Jp	Hnt	(Lfoz;)V	JA
+M	Jp	IwV	()Lcom/bitwig/base/io/z2y;	Jp
+M	Jp	JJY	()Ljava/lang/String;	JA
+M	Jp	MRY	(Lfoz;)V	Dj
+M	Jp	Scv	()LWl;	Jp
+M	Jp	cfM	(Lfoz;)V	Dj
+M	Jp	cfM	(Ljava/lang/String;)V	Jp
+M	Jp	hDc	()LrMe;	Jp
+M	KIt	FzB	(Ljava/lang/Object;)LomW;	ekY
+M	KIt	Hnt	(Ljava/lang/Object;)Z	ekY
+M	KIt	MRY	()Ljava/lang/Object;	KIt
+M	KIt	MRY	(Ljava/lang/Object;)Z	ekY
+M	Km	IwV	()Lcom/bitwig/base/io/z2y;	Km
+M	Km	cfM	(Lcom/bitwig/base/io/z2y;)V	Km
+M	LB	tp2	()LWG;	LB
+M	LIX	MRY	(Ljava/lang/String;)LM22;	Uji
+M	LIX	cfM	()LLIX;	LIX
+M	M22	Hnt	([LM22;)LM22;	M22
+M	Ngc	MRY	()LB3S;	Ngc
+M	OO	cfM	()LOO;	OO
+M	OO	cfM	(Z)LM22;	OK
+M	Or	cfM	()LOr;	Or
+M	Or	cfM	(LqF;)LM22;	Or
+M	Ou	MRY	(Ljava/lang/String;)LM22;	Uji
+M	Ou	cfM	()LOu;	Ou
+M	Ov	dEI	()I	Ov
+M	TWN	cCk	()Ljava/util/stream/Stream;	TWN
+M	VB	lYc	()LVB;	VB
+M	VF	lYc	()LVF;	VF
+M	VG	lYc	()LVG;	VG
+M	VH	lYc	()LVH;	VH
+M	VI	lYc	()LVI;	VI
+M	VK	lYc	()LVK;	VK
+M	VN	lYc	()LVN;	VN
+M	VR	in_	()Ljava/lang/String;	Wl
+M	VR	lYc	()LVR;	VR
+M	VW	lYc	()LVW;	VW
+M	Vp	lYc	()LVp;	Vp
+M	Vu	<init>	()V	Vu
+M	Vu	ar_	()LCal;	zTz
+M	WF	lYc	()LWF;	WF
+M	WI	lYc	()LWI;	WI
+M	Wc	cfM	()LWc;	Wc
+M	Wc	cfM	(Lcom/bitwig/flt/packaging/core/gJi;)LVY;	Wc
+M	Wf	lYc	()LWf;	Wf
+M	Wg	lYc	()LWg;	Wg
+M	Wi	lYc	()LWi;	Wi
+M	Wix	MRY	(LNgc;)Z	Wix
+M	Wix	cfM	(LM22;LsTA;)V	Wix
+M	Wix	cfM	(LNgc;)V	Wix
+M	Wl	cfM	()Ljava/lang/String;	Wl
+M	Wl	hUR	()Ljava/net/URI;	Wl
+M	Wl	in_	()Ljava/lang/String;	Wl
+M	XEs	<init>	()V	XEs
+M	XEs	IwV	(Ljava/lang/Object;)V	XEs
+M	XEs	cfM	(LpPb;)V	XEs
+M	XIF	bJ_	()Ljava/util/List;	XIF
+M	aBW	E3	(Ljava/lang/Class;)Ljava/util/List;	dve
+M	aBW	cfM	(LdmX;)LdmQ;	dve
+M	aCU	FFu	()I	dVC
+M	aCU	Ktv	()Ldve;	dVC
+M	aCU	LzO	()Lcom/bitwig/base/geom/IBe;	dVz
+M	aCU	SI	()D	dVC
+M	aCU	TMF	(Lcom/bitwig/base/geom/IBe;)J	dve
+M	aCU	TtY	(J)J	dve
+M	aCU	Z1C	()Z	aCU
+M	aCU	cfM	(D)V	dVz
+M	aCU	d3	()Ldve;	dVC
+M	aCU	dEI	()Z	aCU
+M	aCU	eLY	(J)J	dve
+M	aCU	iHb	(Lfoz;)V	dVC
+M	aCU	qFI	()LdVx;	dVC
+M	akZ	uWE	()D	ala
+M	bbh	cfM	(Ljava/lang/Object;)Ljava/lang/String;	bbh
+M	big	UNj	()LICh;	big
+M	bj	<init>	(LpPb;)V	bj
+M	bj	TMF	()V	bj
+M	bj	cfM	(Ljava/util/Comparator;)V	bj
+M	bj	cfM	(LpCi;)V	bj
+M	c2W	cfM	(I)Ljava/lang/String;	c2W
+M	cBP	cfM	(LSbG;)Z	cBP
+M	cCA	MRY	()LcCA;	cCA
+M	cCA	cfM	(Ljava/io/File;)LpPb;	com/bitwig/base/file_notification/lBQ
+M	cCD	Dah	()LemX;	cCD
+M	cCM	TtY	(Ljava/lang/Object;)Lcom/bitwig/base/io/z2y;	cCM
+M	cCM	t_	(Z)V	dvW
+M	cCV	RbC	()Ldve;	dvW
+M	cDd	RbC	()Ldve;	dvW
+M	cFV	Ai	()Z	cFX
+M	cFV	Hnt	(LWl;)V	cCk
+M	cFV	L_	()Z	com/bitwig/ramona/core/oDc
+M	cFV	PEn	()Leff;	dve
+M	cFV	Pfd	()Z	dvW
+M	cFV	jl_	()LeiH;	dve
+M	cFV	mas	()Z	cFX
+M	com/bitwig/base/io/z2y	MRY	()LSbG;	com/bitwig/base/io/z2y
+M	com/bitwig/flt/app/CHR	BDm	()Lcom/bitwig/flt/packaging/manager/BZG;	com/bitwig/flt/app/CHR
+M	com/bitwig/flt/app/CHR	Bpn	()Ljava/io/File;	com/bitwig/flt/app/CHR
+M	com/bitwig/flt/app/CHR	Grk	()Lcom/bitwig/flt/app/CHR;	com/bitwig/flt/app/CHR
+M	com/bitwig/flt/app/CHR	hDc	()Lcom/bitwig/flt/prefs/dWm;	com/bitwig/flt/app/CHR
+M	com/bitwig/flt/document/core/master/qjn	LaE	()Ljava/io/File;	com/bitwig/flt/document/core/master/oxY
+M	com/bitwig/flt/packaging/manager/BZG	NC	()Lcom/bitwig/ramona/core/brd;	com/bitwig/flt/packaging/manager/tfK
+M	com/bitwig/flt/packaging/manager/hgq	E3	()Z	com/bitwig/flt/packaging/manager/hgq
+M	com/bitwig/flt/packaging/manager/hgq	LaE	()Ljava/lang/String;	com/bitwig/flt/packaging/manager/hgq
+M	com/bitwig/flt/packaging/manager/hgq	UNj	()Z	com/bitwig/flt/packaging/manager/hgq
+M	com/bitwig/flt/packaging/manager/hgq	lYc	()Lcom/bitwig/flt/packaging/core/gJi;	com/bitwig/flt/packaging/manager/hgq
+M	com/bitwig/flt/prefs/cEc	cfM	(Ldve;Lcom/bitwig/flt/prefs/zbI;)V	com/bitwig/flt/prefs/cEc
+M	com/bitwig/flt/prefs/cEc	cfM	(Lui;)Lcom/bitwig/flt/prefs/kHn;	com/bitwig/flt/prefs/cEc
+M	com/bitwig/flt/prefs/dWm	tSS	()Lcom/bitwig/flt/prefs/cEc;	com/bitwig/flt/prefs/XrJ
+M	com/bitwig/flt/prefs/kHn	cfM	(LdKW;)V	com/bitwig/flt/prefs/kHn
+M	com/bitwig/flt/widget/theme/Rzi	RDJ	()Lcom/bitwig/flt/widget/theme/gJi;	com/bitwig/flt/widget/theme/Hpk
+M	com/bitwig/flt/widget/theme/gJi	TMF	()Leiy;	com/bitwig/flt/widget/theme/rsB
+M	dSK	FFu	()LdTA;	dTn
+M	dSK	MRY	(Ldve;)LdSK;	dSK
+M	dSK	iHb	(Z)V	dTp
+M	dSK	qoU	(Z)V	dTp
+M	dSK	ztx	()LdnF;	dTn
+M	dTA	cfM	(LeeY;)V	dTA
+M	dVz	Hnt	(D)V	dVC
+M	dVz	SI	()D	dVC
+M	dVz	TMF	(Lcom/bitwig/base/geom/IBe;)J	dve
+M	dVz	cfM	(D)V	dVz
+M	dVz	cfM	(I)V	dVC
+M	dVz	cfM	(Lcom/bitwig/base/geom/IBe;Ldve;Ldve;)LdVz;	dVz
+M	dVz	cfM	(LdVx;)V	dVC
+M	dVz	eLY	(J)J	dve
+M	dVz	iHb	(Lfoz;)V	dVC
+M	dWb	FzB	(J)LdXA;	dWb
+M	dWb	HL	(Ldve;)V	dvW
+M	dWb	IwV	(Ldve;I)V	dvW
+M	dWb	JJY	()LdXA;	dWb
+M	dWb	MJ	(Ldve;)V	dvW
+M	dWb	MRY	(I[Ldve;)LdWb;	dWb
+M	dWb	jm_	()Ljava/util/List;	dvW
+M	dWb	z3I	(Ljava/lang/String;)V	dvW
+M	dWf	Hnt	(I)V	dWf
+M	dXp	cfM	(LeeY;)LdXp;	dXp
+M	dmQ	run	()V	dmQ
+M	dnF	ERO	(I)V	dnG
+M	dnF	Lcd	(Z)V	dpu
+M	dnF	Nnn	(Z)V	dpu
+M	dnF	UNj	(Lejt;)V	dvW
+M	dnF	cfM	(Ldve;IIII)LdnF;	dnF
+M	dnF	hbP	(I)V	dnF
+M	dpN	hbP	(Ljava/lang/String;)Ljava/lang/String;	dpN
+M	dqW	cfM	(Ljava/net/URI;IIZ)Ldol;	dqW
+M	duY	t_	(Z)V	dvW
+M	dut	Txc	(D)V	dvW
+M	dut	cfM	(LLJt;LeeY;)Ldut;	dut
+M	dve	RbC	()Ldve;	dvW
+M	dve	TMF	(Ljava/lang/Class;)Ljava/lang/Object;	dve
+M	dve	TtY	(Lcom/bitwig/base/geom/IBe;)J	dve
+M	dve	a_	(Lsvm;)V	dve
+M	dve	cfM	(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)LCal;	dve
+M	dve	fJR	(Lcom/bitwig/base/geom/IBe;)J	dve
+M	dve	t_	(Z)V	dvW
+M	dve	uev	()Z	dvW
+M	eff	QOl	()LeeY;	eff
+M	eiy	IwV	()Leiy;	eiz
+M	eiy	MIO	()LeeY;	eiz
+M	eiy	MRY	(I)V	eiz
+M	eiy	MRY	(Z)V	eiz
+M	eiy	qoU	(I)V	eiz
+M	eiy	wGc	()LeeY;	eiz
+M	emR	<init>	(LemR;Ljava/lang/Object;)V	emR
+M	emR	<init>	(Ljava/lang/Object;)V	emR
+M	emR	MRY	()Ljava/lang/Object;	emR
+M	emR	cfM	()LemR;	emR
+M	emR	equals	(Ljava/lang/Object;)Z	emR
+M	emS	QNk	()LrMe;	dUE
+M	emS	Zyp	()Ljava/lang/Object;	dUE
+M	emX	FzB	(Lemu;)V	enl
+M	emX	Hnt	(J)J	emX
+M	emX	IwV	(LemR;)Z	emX
+M	emX	LzO	()LemX;	emX
+M	emX	MYI	()LemS;	emX
+M	emX	Sxo	()J	dve
+M	emX	TMF	(LemR;)V	emX
+M	emX	TtY	(LemR;)V	emX
+M	emX	cfM	(JJJJFFZ)V	dve
+M	emX	cfM	(LelG;)V	enl
+M	emX	cfM	(LemG;)V	emX
+M	emX	cfM	(LemL;)V	emX
+M	emX	cfM	(LemO;)V	emX
+M	emX	cfM	(LemS;)V	emX
+M	emX	cfM	(Ljava/lang/String;LeeY;LLJt;)Ldve;	emX
+M	emX	cfM	(LpCi;)V	emX
+M	emX	nVd	(LemR;)J	emX
+M	emX	pYg	()LKIt;	emX
+M	emX	qoU	(Ljava/lang/Object;)V	enl
+M	emX	wGc	(Z)V	enl
+M	emX	ztx	()J	emX
+M	emb	<init>	()V	emb
+M	emb	Hnt	(LemR;)V	emb
+M	emb	QNk	()LrMe;	emb
+M	emb	cfM	(LemR;)V	emb
+M	emb	ugU	()V	emb
+M	emu	cfM	(LdJV;)V	emu
+M	emu	cfM	(Ljava/lang/String;Z)Lemu;	emu
+M	enp	UNj	(LemR;)V	enp
+M	iW2	<init>	(Ljava/util/Collection;)V	iW2
+M	kyI	<init>	()V	kyI
+M	la1	bB	()LpBi;	la1
+M	ocL	Scv	()Lcom/bitwig/flt/document/core/master/qjn;	ocL
+M	omW	Hnt	()J	omW
+M	omW	MRY	(J)Ljava/lang/Object;	omW
+M	pPb	cfM	(Ljava/lang/Object;)I	pPb
+M	qF	MRY	()Ljava/lang/String;	qF
+M	r3s	<init>	()V	r3s
+M	r3s	add	(ILjava/lang/Object;)V	r3s
+M	r3s	get	(I)Ljava/lang/Object;	-
+M	r3s	isEmpty	()Z	pPb
+M	r3s	remove	(I)Ljava/lang/Object;	r3s
+M	r3s	size	()I	-
+M	rMe	addListener	(Lfoz;)V	cx
+M	rMe	getValue	()Ljava/lang/Object;	rMe
+M	rMe	removeListener	(Lfoz;)V	cx
+M	ruA	Hnt	()J	ruA
+M	ruA	MRY	()J	ruA
+M	ruA	cfM	()J	ruA
+M	ruA	cfM	(J)J	ruA
+M	sO3	<init>	(Ljava/lang/String;)V	sO3
+M	vjp	<init>	(Ljava/lang/String;)V	vjp
+M	ztR	cfM	(Ljava/lang/Class;)Ljava/util/Set;	ztR
+M	ztR	cfM	(Ljava/lang/Enum;)Ljava/util/Set;	ztR
+M	ztR	cfM	(Ljava/lang/Enum;Ljava/lang/Enum;)Ljava/util/Set;	ztR

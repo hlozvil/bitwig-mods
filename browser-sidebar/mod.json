@@ -1,0 +1,215 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "browser-sidebar",
+    "name": "Browser: Categories Sidebar",
+    "area": "Browser",
+    "version": "0.4.1",
+    "author": "hlozvil",
+    "description": "Ableton-style sidebar for the browser: collections, categories (Bitwig's devices apart from plug-ins, instruments apart from effects) and your folders, with Bitwig's search. Audio clips whose sample is in one of your locations get Show in Browser in their right-click menu. Choose it under Browser view in Settings > Mods",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.hlozvil.mods.browsersidebar.SidebarHooks"
+  },
+  "targets": {
+    "cFV.MRY": {
+      "kind": "method",
+      "owner": "cFV",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/pHd;LJp;Lcom/bitwig/flt/document_view_settings/hgq;)V"
+    },
+    "dWb.HL": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "HL",
+      "descriptor": "(Ldve;)V"
+    },
+    "Vv.cfM": {
+      "kind": "method",
+      "owner": "Vv",
+      "name": "cfM",
+      "descriptor": "(Ljava/lang/String;)LVu;"
+    },
+    "Fz": {
+      "kind": "class",
+      "class": "Fz"
+    },
+    "aCU.MIO": {
+      "kind": "field",
+      "owner": "aCU",
+      "name": "MIO",
+      "descriptor": "LakZ;"
+    },
+    "cCD.FzB": {
+      "kind": "field",
+      "owner": "cCD",
+      "name": "FzB",
+      "descriptor": "LpCi;"
+    },
+    "cCV.TMF": {
+      "kind": "field",
+      "owner": "cCV",
+      "name": "TMF",
+      "descriptor": "LcCD;"
+    },
+    "cCV.TtY": {
+      "kind": "field",
+      "owner": "cCV",
+      "name": "TtY",
+      "descriptor": "LKm;"
+    },
+    "cCV.hUR": {
+      "kind": "field",
+      "owner": "cCV",
+      "name": "hUR",
+      "descriptor": "LdVz;"
+    },
+    "cCV.lYc": {
+      "kind": "field",
+      "owner": "cCV",
+      "name": "lYc",
+      "descriptor": "LcCM;"
+    },
+    "cCV.wGc": {
+      "kind": "field",
+      "owner": "cCV",
+      "name": "wGc",
+      "descriptor": "LcDd;"
+    },
+    "cFV.ERO": {
+      "kind": "field",
+      "owner": "cFV",
+      "name": "ERO",
+      "descriptor": "LcCV;"
+    },
+    "cFV.dnz": {
+      "kind": "field",
+      "owner": "cFV",
+      "name": "dnz",
+      "descriptor": "LcDd;"
+    },
+    "Fz.init": {
+      "kind": "method",
+      "owner": "Fz",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "emb.Hnt": {
+      "kind": "method",
+      "owner": "emb",
+      "name": "Hnt",
+      "descriptor": "(LemR;)V"
+    },
+    "cCV.fJR": {
+      "kind": "field",
+      "owner": "cCV",
+      "name": "fJR",
+      "descriptor": "Z"
+    }
+  },
+  "hooks": [
+    {
+      "id": "side-browser-starts",
+      "target": "cFV.MRY",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "sideBrowserStarts",
+        "descriptor": "(LcFV;LJp;)V",
+        "args": [
+          "this",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "sidebar",
+      "target": "cFV.MRY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dWb.HL",
+        "occurrence": 5
+      },
+      "bridge": {
+        "method": "addStack",
+        "descriptor": "(LdWb;Ldve;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "note-source-name",
+      "target": "Vv.cfM",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "sourceNameAsked",
+        "descriptor": "(Ljava/lang/String;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "source-by-name",
+      "target": "Vv.cfM",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "sourceNamed",
+        "descriptor": "(LVu;)LVu;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "Fz",
+    "Fz.init",
+    "aCU.MIO",
+    "cCD.FzB",
+    "cCV.TMF",
+    "cCV.TtY",
+    "cCV.fJR",
+    "cCV.hUR",
+    "cCV.lYc",
+    "cCV.wGc",
+    "cFV.ERO",
+    "cFV.dnz",
+    "emb.Hnt"
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "requires": [
+    {
+      "id": "browser-framework",
+      "min_version": "0.3.0-dev.1"
+    },
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "browser",
+      "consumer": "browser-framework",
+      "descriptor": "browser.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}
