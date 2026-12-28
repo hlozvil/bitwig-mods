@@ -11,3 +11,7 @@ Ableton-style device title bars:
 - Built for Bitwig 6.1.7 on macOS.
 
 Disabling the mod restores Bitwig's original layout.
+
+## Source
+
+The Java source is in [`src`](src). It is written against Bitwig's obfuscated names (6.1.7 on macOS); the `bitwig.obf` imports stand for classes in Bitwig's default package.

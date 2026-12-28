@@ -17,3 +17,7 @@ Disabling the mod restores Bitwig's original layout, with the master as the last
 ## How it works
 
 Bitwig builds each arranger column as the project track plus a scrolled list of tracks, with the master as the last row of that list. Once a column is built, the mod moves the master out of the list to just below the scroll area. If anything does not match what the mod expects, the column is left as Bitwig built it.
+
+## Source
+
+The Java source is in [`src`](src). It is written against Bitwig's obfuscated names (6.1.7 on macOS); the `bitwig.obf` imports stand for classes in Bitwig's default package.
