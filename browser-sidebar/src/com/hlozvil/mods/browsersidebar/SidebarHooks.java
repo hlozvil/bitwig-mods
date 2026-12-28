@@ -9,6 +9,7 @@ import bitwig.obf.MoT; // a toggle a menu shows
 import bitwig.obf.atN; // a Sampler's waveform
 import bitwig.obf.big; // a view's selection
 import bitwig.obf.bkF; // the right-click menu of clips
+import bitwig.obf.cCD; // the File Browser's tree panel
 import bitwig.obf.cCk; // a browser with a search field
 import bitwig.obf.dKj; // a menu's toggle row
 import bitwig.obf.cFV; // the side browser
@@ -93,6 +94,16 @@ public final class SidebarHooks {
     @Hook(target = atN.class, method = "cfM(LdKW;DDLeoV;)V", at = At.ENTRY, id = "sample-menu")
     public static void sampleMenu(@This atN waveform, @Arg(0) dKW menu) {
         ShowInBrowser.addToSampleMenu(menu, waveform);
+    }
+
+    /** The right-click menu of a row of the File Browser's tree, after Bitwig's own rows. */
+    @Hook(target = cCD.class, method = "cfM(LdKW;Ljava/lang/Object;LeoV;)V", at = At.BEFORE_RETURN, id = "file-menu")
+    public static void fileMenu(@This cCD panel, @Arg(0) dKW menu) {
+        try {
+            Sidebar.addToFileMenu(panel, menu);
+        } catch (Throwable t) {
+            Store.LOG.log("adding the collections to a file's menu failed", t);
+        }
     }
 
     /** The magnifier's menu of a browser's search field gets its sort and settings items. */

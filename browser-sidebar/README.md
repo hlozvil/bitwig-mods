@@ -16,7 +16,7 @@ Settings → **Mods** → **Browser** → **Browser view: Categories Sidebar**. 
 
 ## The sidebar
 
-- **Collections:** Favorites and your collections.
+- **Collections:** Favorites and your collections, each in its own colour. Drop presets, devices or samples on one to add them. Right-click a collection to change its colour or delete it.
 - **Categories:**
   - **Everything**
   - **Instruments, Audio FX, Note FX:** Bitwig's own devices of that type, then their presets. No plug-ins.
@@ -36,6 +36,8 @@ The Quick Sources toolbar and the source header are hidden, since the sidebar re
 ## Locations
 
 Choosing My Library, a folder you added or a folder inside one shows it on the right as one tree, as Ableton's Places do: its folders and files, each folder opening in place. Choosing a file previews it in the player under the tree, and plays it when Bitwig's Auto-play is on. Typing in the search field keeps the tree, as Ableton does: it only has the files Bitwig's search finds in the location, and the folders they are in, closed for you to open. Clear the search field to see the whole tree again. To get Bitwig's flat list of results instead, untick **Show Folders** (**Mostrar carpetas** in Spanish) in the magnifier's menu, next to the search field; the choice is kept. Searches outside the locations are always Bitwig's own.
+
+Right-click a file to add it to your collections or take it out, as in Bitwig's list of results.
 
 ## Vendors and packages
 

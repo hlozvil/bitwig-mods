@@ -54,11 +54,12 @@ Disabling the mod restores Bitwig's original layout. Mod ID: `arranger-master-pi
 
 <img src="browser-sidebar/preview.png" alt="Browser: Categories Sidebar with a location open as a folder tree" width="374">
 
-- A sidebar beside Bitwig's side browser, as in Ableton: **Collections** (Favorites and your collections), **Categories** (Bitwig's own instruments, audio FX and note FX apart from plug-ins, plug-ins, presets, clips, samples and the rest) and **Locations** (packages, My Library, your folders and the disk). No row opens in the sidebar: what is inside shows on the right.
+- A sidebar beside Bitwig's side browser, as in Ableton: **Collections** (Favorites and your collections, each in its own colour), **Categories** (Bitwig's own instruments, audio FX and note FX apart from plug-ins, plug-ins, presets, clips, samples and the rest) and **Locations** (packages, My Library, your folders and the disk). No row opens in the sidebar: what is inside shows on the right.
 - Bitwig's search field, filters, results and details stay as they are, and work inside the chosen row.
 - Choosing a location shows it as one tree of folders and files, as Ableton's Places do. Choosing a file previews it, and plays it when Bitwig's Auto-play is on.
 - Searching a location keeps the tree, with only the folders that have something found, closed for you to open.
 - Plug-ins shows a folder for each vendor and Packages a folder for each package. Drag, double-click and right-click the rows inside as in Bitwig's list.
+- Drop presets, devices or samples on a collection to add them, and right-click a file in a location tree to add it to your collections or take it out. Right-click a collection to change its colour or delete it.
 - Each of these can go back to Bitwig's flat list from the magnifier's menu beside the search field.
 - **Show in Browser:** right-click an audio clip or event, or the waveform of a Sampler, whose sample is in My Library or one of your folders, and the browser goes to that location with the tree open down to the sample, selected and centred.
 - Drag the divider to the left for a compact sidebar with icons only.

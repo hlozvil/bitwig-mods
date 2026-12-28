@@ -65,6 +65,7 @@ C	aBW
 C	aCU
 C	akZ
 C	atN
+C	bDS
 C	bbh
 C	big
 C	bj
@@ -95,9 +96,14 @@ C	com/bitwig/flt/prefs/zbI
 C	com/bitwig/flt/widget/theme/Rzi
 C	com/bitwig/flt/widget/theme/gJi
 C	com/bitwig/ramona/core/CbE
+C	com/bitwig/ramona/core/SYo
 C	com/bitwig/ramona/core/brd
+C	com/bitwig/ramona/core/hgq
+C	com/bitwig/ramona/core/uzc
+C	com/bitwig/windowing_system/Wkj
 C	dCS
 C	dJV
+C	dJw
 C	dKW
 C	dKa
 C	dKj
@@ -108,6 +114,7 @@ C	dVx
 C	dVz
 C	dWb
 C	dWf
+C	dWr
 C	dXA
 C	dXp
 C	dmQ
@@ -128,7 +135,10 @@ C	ejt
 C	elG
 C	emG
 C	emI
+C	emJ
+C	emK
 C	emL
+C	emN
 C	emO
 C	emR
 C	emS
@@ -139,6 +149,7 @@ C	emu
 C	enp
 C	enq
 C	eoV
+C	eob
 C	eoh
 C	foz
 C	iW2
@@ -160,12 +171,14 @@ C	sO3
 C	sTA
 C	svm
 C	tn
+C	uY
 C	ui
 C	uj
 C	vE
 C	vjp
 C	voN
 C	wt
+C	xDN
 C	zT
 C	ztR
 F	Fq	MRY	Lc2W;	Fq
@@ -190,8 +203,10 @@ F	cFq	UNj	LcDj;	cFq
 F	com/bitwig/base/geom/IBe	MRY	Lcom/bitwig/base/geom/IBe;	com/bitwig/base/geom/IBe
 F	com/bitwig/base/geom/IBe	cfM	Lcom/bitwig/base/geom/IBe;	com/bitwig/base/geom/IBe
 F	com/bitwig/flt/prefs/zbI	cfM	Lcom/bitwig/flt/prefs/zbI;	com/bitwig/flt/prefs/zbI
+F	com/bitwig/windowing_system/Wkj	Hnt	Lcom/bitwig/windowing_system/Wkj;	com/bitwig/windowing_system/Wkj
 F	dVx	MRY	LdVx;	dVx
 F	dVx	cfM	LdVx;	dVx
+F	emN	Hnt	LemN;	emN
 F	emc	MRY	Lemc;	emc
 F	emc	cfM	Lemc;	emc
 F	iW2	cfM	LiW2;	iW2
@@ -205,6 +220,7 @@ F	qF	cfM	LqF;	qF
 M	CH	E3	()Ljava/lang/String;	CN
 M	CH	LaE	()Ljava/lang/String;	CH
 M	EE	BBT	()Lcom/bitwig/ramona/core/brd;	EN
+M	EE	Bpn	()Ljava/util/List;	EN
 M	EE	E1b	()Ljava/util/List;	EE
 M	EE	MJs	()LGK;	EN
 M	EE	RDJ	()LGt;	EN
@@ -217,11 +233,17 @@ M	EX	MJ	()Ljava/io/File;	EX
 M	EX	NC	()Ljava/util/List;	EX
 M	EX	Scv	()Ljava/lang/String;	Fa
 M	EX	iHb	()Ljava/lang/String;	EX
+M	FB	cfM	(LSbG;)Ljava/util/Set;	FB
 M	FB	cfM	(Ljava/lang/String;Ljava/util/Set;LkyI;)LM22;	FB
 M	FB	cfM	(Ljava/util/function/Consumer;LqD;)V	FB
 M	Fq	cfM	(Ljava/lang/Runnable;)V	Fq
 M	Fz	<init>	()V	Fz
+M	GK	Hnt	(Lcom/bitwig/base/io/z2y;)V	GK
+M	GK	IwV	()Ljava/lang/String;	GU
+M	GK	MRY	(Lcom/bitwig/base/io/z2y;)V	GK
+M	GK	cfM	(Lcom/bitwig/base/io/z2y;)Z	GK
 M	GT	IwV	()Ljava/lang/String;	GU
+M	GT	OzW	()Lcom/bitwig/ramona/core/SYo;	GU
 M	GT	UNj	()Z	GT
 M	GT	tp2	()LVT;	GT
 M	ICh	SQN	()LkbG;	St
@@ -265,6 +287,7 @@ M	Ph	IwV	()Ljava/lang/String;	pAe
 M	Ph	NC	()LCH;	Ph
 M	Ph	UZr	()LEX;	Ph
 M	Ph	hUR	()LvoN;	pAe
+M	SbG	cfM	(Ljava/io/File;)LSbG;	SbG
 M	TWN	cCk	()Ljava/util/stream/Stream;	TWN
 M	VB	lYc	()LVB;	VB
 M	VF	lYc	()LVF;	VF
@@ -275,6 +298,7 @@ M	VK	lYc	()LVK;	VK
 M	VN	lYc	()LVN;	VN
 M	VR	in_	()Ljava/lang/String;	Wl
 M	VR	lYc	()LVR;	VR
+M	VT	hUR	()Ljava/net/URI;	Vn
 M	VW	lYc	()LVW;	VW
 M	Vp	lYc	()LVp;	Vp
 M	Vu	<init>	()V	Vu
@@ -314,6 +338,8 @@ M	aCU	iHb	(Lfoz;)V	dVC
 M	aCU	qFI	()LdVx;	dVC
 M	akZ	uWE	()D	ala
 M	atN	Guv	()LKrI;	atU
+M	bDS	<init>	(Z)V	bDS
+M	bDS	setBoolValue	(Z)V	bDS
 M	bbh	cfM	(Ljava/lang/Object;)Ljava/lang/String;	bbh
 M	big	UNj	()LICh;	big
 M	bj	<init>	(LpPb;)V	bj
@@ -323,6 +349,8 @@ M	bj	cfM	(LpCi;)V	bj
 M	bkF	cfM	(LdKW;LMoT;Z)LdKj;	bmf
 M	c2W	cfM	(I)Ljava/lang/String;	c2W
 M	cBP	cfM	(LSbG;)Z	cBP
+M	cBP	cfM	(Ldve;Ljava/util/List;)V	cBP
+M	cBP	cfM	(LxDN;)Ldve;	cBP
 M	cCA	MRY	()LcCA;	cCA
 M	cCA	cfM	(Ljava/io/File;)LpPb;	com/bitwig/base/file_notification/lBQ
 M	cCD	Dah	()LemX;	cCD
@@ -332,6 +360,7 @@ M	cCV	RbC	()Ldve;	dvW
 M	cDd	RbC	()Ldve;	dvW
 M	cDj	RbC	()Ldve;	dvW
 M	cDj	abo	()LdCS;	cFa
+M	cDj	cfM	(LGK;)LdqT;	cFm
 M	cDj	cfM	(LdKW;Ljava/util/List;)V	cDj
 M	cDj	cfM	(Ljava/util/List;Leoh;)V	cFm
 M	cDj	cfM	(Lwt;)Ldve;	cDj
@@ -343,6 +372,7 @@ M	cFV	PEn	()Leff;	dve
 M	cFV	Pfd	()Z	dvW
 M	cFV	jl_	()LeiH;	dve
 M	cFV	mas	()Z	cFX
+M	com/bitwig/base/io/z2y	<init>	(Ljava/io/File;)V	com/bitwig/base/io/z2y
 M	com/bitwig/base/io/z2y	MRY	()LSbG;	com/bitwig/base/io/z2y
 M	com/bitwig/flt/app/CHR	BDm	()Lcom/bitwig/flt/packaging/manager/BZG;	com/bitwig/flt/app/CHR
 M	com/bitwig/flt/app/CHR	Bpn	()Ljava/io/File;	com/bitwig/flt/app/CHR
@@ -365,9 +395,17 @@ M	com/bitwig/flt/widget/theme/Rzi	RDJ	()Lcom/bitwig/flt/widget/theme/gJi;	com/bi
 M	com/bitwig/flt/widget/theme/gJi	TMF	()Leiy;	com/bitwig/flt/widget/theme/rsB
 M	com/bitwig/ramona/core/CbE	setValue	(Ljava/lang/Object;)V	com/bitwig/ramona/core/CbE
 M	dCS	qoU	(Ljava/lang/Object;)V	dCX
+M	dJw	MRY	()Leob;	dJw
 M	dKW	ELS	()V	dKW
+M	dKW	Hnt	(Ljava/lang/String;)LdKW;	dKW
+M	dKW	MRY	(Ljava/lang/String;)V	dKW
+M	dKW	TMF	(Ldve;)V	dKW
 M	dKW	cfM	(Ljava/lang/String;Ljava/lang/Runnable;)LdKa;	dKW
 M	dKW	cfM	(Ljava/lang/String;Ljava/lang/Runnable;LAQw;)LdKj;	dKW
+M	dKW	hUR	(Ldve;)V	dKW
+M	dKa	eLY	(Ljava/lang/String;)V	dKI
+M	dKj	Hnt	(Ldve;)V	dKG
+M	dKj	cfM	(Ljava/lang/String;LAQw;)LdKj;	dKj
 M	dSK	FFu	()LdTA;	dTn
 M	dSK	MRY	(Ldve;)LdSK;	dSK
 M	dSK	iHb	(Z)V	dTp
@@ -392,6 +430,9 @@ M	dWb	MRY	(I[Ldve;)LdWb;	dWb
 M	dWb	jm_	()Ljava/util/List;	dvW
 M	dWb	z3I	(Ljava/lang/String;)V	dvW
 M	dWf	Hnt	(I)V	dWf
+M	dWr	LzO	()LdWr;	dWr
+M	dWr	QOl	()Lcom/bitwig/ramona/core/hgq;	dWs
+M	dWr	cfM	(LdJV;)V	dWr
 M	dXp	cfM	(LeeY;)LdXp;	dXp
 M	dmQ	run	()V	dmQ
 M	dnF	ERO	(I)V	dnG
@@ -409,6 +450,7 @@ M	dve	RbC	()Ldve;	dvW
 M	dve	TMF	(Ljava/lang/Class;)Ljava/lang/Object;	dve
 M	dve	TtY	(Lcom/bitwig/base/geom/IBe;)J	dve
 M	dve	a_	(Lsvm;)V	dve
+M	dve	cfM	(Lcom/bitwig/ramona/core/uzc;LrMe;)V	dns
 M	dve	cfM	(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)LCal;	dve
 M	dve	fJR	(Lcom/bitwig/base/geom/IBe;)J	dve
 M	dve	t_	(Z)V	dvW
@@ -420,12 +462,14 @@ M	eiy	MRY	(I)V	eiz
 M	eiy	MRY	(Z)V	eiz
 M	eiy	qoU	(I)V	eiz
 M	eiy	wGc	()LeeY;	eiz
+M	emK	<init>	(LemR;JLemN;Lcom/bitwig/windowing_system/Wkj;)V	emK
 M	emR	<init>	(LemR;Ljava/lang/Object;)V	emR
 M	emR	<init>	(Ljava/lang/Object;)V	emR
 M	emR	MRY	()Ljava/lang/Object;	emR
 M	emR	cfM	()LemR;	emR
 M	emR	equals	(Ljava/lang/Object;)Z	emR
 M	emS	QNk	()LrMe;	dUE
+M	emS	TgI	()LpPb;	dUE
 M	emS	Zyp	()Ljava/lang/Object;	dUE
 M	emX	FzB	(Lemu;)V	enl
 M	emX	Hnt	(J)J	emX
@@ -439,6 +483,7 @@ M	emX	cfM	(JJJJFFZ)V	dve
 M	emX	cfM	(LelG;)V	enl
 M	emX	cfM	(LemG;)V	emX
 M	emX	cfM	(LemI;)V	emX
+M	emX	cfM	(LemJ;)V	emX
 M	emX	cfM	(LemL;)V	emX
 M	emX	cfM	(LemO;)V	emX
 M	emX	cfM	(LemS;)V	emX
@@ -459,6 +504,8 @@ M	emu	cfM	(LdJV;)V	emu
 M	emu	cfM	(Ljava/lang/String;Z)Lemu;	emu
 M	enp	UNj	(LemR;)V	enp
 M	enq	Hnt	()Ljava/lang/Object;	enq
+M	eob	Hnt	(Ljava/lang/Class;)Ljava/util/List;	eob
+M	eob	MRY	(Ljava/lang/Class;)Ljava/lang/Object;	eob
 M	iW2	<init>	(Ljava/util/Collection;)V	iW2
 M	kyI	<init>	()V	kyI
 M	la1	bB	()LpBi;	la1
@@ -469,6 +516,7 @@ M	pPb	Hnt	()J	omW
 M	pPb	MRY	(J)Ljava/lang/Object;	omW
 M	pPb	addListener	(Lfoz;)V	cx
 M	pPb	cfM	(Ljava/lang/Object;)I	pPb
+M	pPb	getValue	()Ljava/lang/Object;	rMe
 M	qF	MRY	()Ljava/lang/String;	qF
 M	r3s	<init>	()V	r3s
 M	r3s	add	(ILjava/lang/Object;)V	r3s
@@ -485,6 +533,8 @@ M	ruA	MRY	()J	ruA
 M	ruA	cfM	()J	ruA
 M	ruA	cfM	(J)J	ruA
 M	sO3	<init>	(Ljava/lang/String;)V	sO3
+M	tn	MRY	(LuY;)V	yE
+M	tn	cfM	(LuY;)Z	yE
 M	uj	eej	()Lcom/bitwig/flt/document/core/master/WzZ;	vie
 M	vE	qoU	()Ljava/lang/String;	vE
 M	vjp	<init>	(Ljava/lang/String;)V	vjp

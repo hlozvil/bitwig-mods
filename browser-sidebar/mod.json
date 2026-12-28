@@ -4,7 +4,7 @@
     "id": "browser-sidebar",
     "name": "Browser: Categories Sidebar",
     "area": "Browser",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "author": "hlozvil",
     "description": "Ableton-style sidebar for the browser: collections, categories (Bitwig's devices apart from plug-ins, instruments apart from effects) and your folders, with Bitwig's search. Audio clips whose sample is in one of your locations get Show in Browser in their right-click menu. Choose it under Browser view in Settings > Mods",
     "documentation": "readme"
@@ -48,6 +48,12 @@
       "owner": "atN",
       "name": "cfM",
       "descriptor": "(LdKW;DDLeoV;)V"
+    },
+    "cCD.cfM": {
+      "kind": "method",
+      "owner": "cCD",
+      "name": "cfM",
+      "descriptor": "(LdKW;Ljava/lang/Object;LeoV;)V"
     },
     "cCk.cfM": {
       "kind": "method",
@@ -153,6 +159,12 @@
       "kind": "method",
       "owner": "cFm",
       "name": "cfM",
+      "descriptor": "(LGK;)LdqT;"
+    },
+    "cFm.cfM-2": {
+      "kind": "method",
+      "owner": "cFm",
+      "name": "cfM",
       "descriptor": "(Ljava/util/List;Leoh;)V"
     },
     "dCX.qoU": {
@@ -251,6 +263,19 @@
       }
     },
     {
+      "id": "file-menu",
+      "target": "cCD.cfM",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "fileMenu",
+        "descriptor": "(LcCD;LdKW;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
       "id": "search-menu",
       "target": "cCk.cfM",
       "transform": "INSERT_BEFORE_FINAL_RETURN",
@@ -302,6 +327,7 @@
     "cFV.ERO",
     "cFV.dnz",
     "cFm.cfM",
+    "cFm.cfM-2",
     "cFq.UNj",
     "dCX.qoU",
     "emb.Hnt"

@@ -20,11 +20,16 @@ import com.bitwig.flt.widget.theme.Rzi; // the theme
 import bitwig.obf.EE; // the library
 import bitwig.obf.EX; // a place the library indexes
 import bitwig.obf.Fq; // the UI thread
+import bitwig.obf.GT; // a collection
 import bitwig.obf.KIt; // a tree's model
 import bitwig.obf.Jp; // a browser session
 import bitwig.obf.VF; // the source Everything
 import bitwig.obf.Wl; // a browser source
+import bitwig.obf.cCD; // the File Browser's tree panel
+import bitwig.obf.cDj; // the list of results
 import bitwig.obf.cFV; // the side browser
+import bitwig.obf.cFq; // what holds the list of results
+import bitwig.obf.dKW; // a menu
 import bitwig.obf.dJV; // makes a row's widget
 import bitwig.obf.dSK; // a scrolled widget
 import bitwig.obf.dVx; // what a splitter's position sets
@@ -132,6 +137,18 @@ final class Sidebar {
         return null;
     }
 
+    /** The File Browser's tree opens a menu: while it shows a location, its files get Bitwig's Collections entries. */
+    static void addToFileMenu(cCD panel, dKW menu) {
+        for (WeakReference<Sidebar> built : BUILT) {
+            Sidebar sidebar = built.get();
+            if (sidebar == null || sidebar.browser.L_() || sidebar.browser.ERO == null || sidebar.browser.ERO.TMF != panel) continue;
+            if (sidebar.folders == null || sidebar.folders.shown() == null) return; // Bitwig's own File Browser
+            cDj list = ((cFq) sidebar.browser.lYc).UNj;
+            Collected.addToFileMenu(menu, sidebar.session.Bpn(), list, (List<?>) panel.Dah().MYI().TgI().getValue());
+            return;
+        }
+    }
+
     /**
      * Shows {@code file} in the browser as Ableton's Show in Browser does: its location chosen in the
      * sidebar, the search field cleared, and the location's tree opened down to the file, selected.
@@ -222,16 +239,28 @@ final class Sidebar {
     /** Everything's row has the icon of its Quick Sources button, an image: Bitwig's small icon for it is a plain ring. */
     private static void tile(dWb row, Wl source) {
         try {
-            dve image = dqW.cfM(source.hUR(), 23, 23, true); // as large as the other icons, with their margin
-            List<Object> parts = new ArrayList<>(row.jm_());
-            for (int i = 0; i < parts.size(); i++) {
-                if (!(parts.get(i) instanceof dqT icon)) continue;
-                row.MJ(icon);
-                row.IwV(image, i); // in its place
-                return;
-            }
+            replaceIcon(row, dqW.cfM(source.hUR(), 23, 23, true)); // as large as the other icons, with their margin
         } catch (Throwable t) {
             Store.LOG.log("Everything's icon failed; it has Bitwig's small one", t);
+        }
+    }
+
+    /** A collection's row has the image of its Quick Sources button, in the collection's colour. */
+    private static void colour(dWb row, GT collection) {
+        try {
+            replaceIcon(row, Collected.icon(collection));
+        } catch (Throwable t) {
+            Store.LOG.log("a collection's icon failed; it has the plain one", t);
+        }
+    }
+
+    private static void replaceIcon(dWb row, dve image) {
+        List<Object> parts = new ArrayList<>(row.jm_());
+        for (int i = 0; i < parts.size(); i++) {
+            if (!(parts.get(i) instanceof dqT icon)) continue;
+            row.MJ(icon);
+            row.IwV(image, i); // in its place
+            return;
         }
     }
 
@@ -243,6 +272,7 @@ final class Sidebar {
                 plain ? style.MIO() : null, // a plain sign takes the text's colour; the others have their own
                 new vjp(name));
         if (node instanceof Nodes.Fixed f && f.source() == VF.lYc()) tile(row, f.source());
+        if (node instanceof GT collection && !collection.UNj()) colour(row, collection); // UNj: the favourites, with their star
         if (!compact) return row;
         for (Object part : row.jm_()) { // its icon, its label and the spaces around them
             if (part instanceof duY label) label.t_(false);
@@ -353,7 +383,16 @@ final class Sidebar {
                 }
             };
             tree.cfM(selection);
+            tree.cfM(Collected.drops()); // only the collections' rows take anything
             tree.cfM((emG) (menu, path, selected, event) -> {
+                if (path != null && path.MRY() instanceof GT collection) {
+                    try {
+                        Collected.addToRowMenu(menu, tree, collection);
+                    } catch (Throwable t) {
+                        Store.LOG.log("a collection's menu failed", t);
+                    }
+                    return;
+                }
                 if (path == null || !(path.MRY() instanceof EX place)) return;
                 kHn location = locations().cfM(place);
                 if (location != null) location.cfM(menu); // Bitwig's own entries: rescan, remove, ...
