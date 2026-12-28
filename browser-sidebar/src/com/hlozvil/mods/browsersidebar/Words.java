@@ -26,6 +26,12 @@ final class Words {
         return read(() -> bbh.i_.cfM(kind), "file_kind", otherwise);
     }
 
+    /** Whether Bitwig or the system runs in Spanish, for the mod's own words. */
+    static boolean spanish() {
+        return of("source_browser", "collections", "Collections").equalsIgnoreCase("Colecciones")
+                || "es".equals(java.util.Locale.getDefault().getLanguage());
+    }
+
     /** Bitwig has no word for the middle section's title but "By kind"; Spanish and English have theirs here. */
     static String categories() {
         String collections = of("source_browser", "collections", "Collections");

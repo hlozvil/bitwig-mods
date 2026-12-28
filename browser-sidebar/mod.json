@@ -4,7 +4,7 @@
     "id": "browser-sidebar",
     "name": "Browser: Categories Sidebar",
     "area": "Browser",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "author": "hlozvil",
     "description": "Ableton-style sidebar for the browser: collections, categories (Bitwig's devices apart from plug-ins, instruments apart from effects) and your folders, with Bitwig's search. Audio clips whose sample is in one of your locations get Show in Browser in their right-click menu. Choose it under Browser view in Settings > Mods",
     "documentation": "readme"

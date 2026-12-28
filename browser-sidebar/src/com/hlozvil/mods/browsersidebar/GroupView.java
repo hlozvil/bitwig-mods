@@ -67,15 +67,22 @@ import bitwig.obf.wt; // a result as the list shows it
  */
 final class GroupView {
     enum Kind {
-        VENDORS("Mostrar fabricantes", "search.vendors", "browser/vendor.svg"),
-        PACKAGES("Mostrar paquetes", "search.packages", "browser/package.svg");
+        VENDORS("Mostrar fabricantes", "Show Vendors", "search.vendors", "browser/vendor.svg"),
+        PACKAGES("Mostrar paquetes", "Show Packages", "search.packages", "browser/package.svg");
 
-        final String menu, key, icon;
+        private final String spanish, english;
+        final String key, icon;
 
-        Kind(String menu, String key, String icon) {
-            this.menu = menu;
+        Kind(String spanish, String english, String key, String icon) {
+            this.spanish = spanish;
+            this.english = english;
             this.key = key;
             this.icon = icon;
+        }
+
+        /** The magnifier menu's entry, in Spanish when Bitwig or the system runs in Spanish. */
+        String menu() {
+            return Words.spanish() ? spanish : english;
         }
     }
 

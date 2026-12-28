@@ -47,9 +47,7 @@ final class ShowInBrowser {
 
     /** The row's label: Spanish when Bitwig or the system runs in Spanish. */
     static String label() {
-        boolean spanish = Words.of("source_browser", "collections", "Collections").equalsIgnoreCase("Colecciones")
-                || "es".equals(Locale.getDefault().getLanguage());
-        return spanish ? "Mostrar en el navegador" : "Show in Browser";
+        return Words.spanish() ? "Mostrar en el navegador" : "Show in Browser";
     }
 
     /** A sidebar location, and the browser source that shows it. */

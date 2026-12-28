@@ -17,12 +17,12 @@ final class SearchMenu {
         if (sidebar == null) return;
         String label, key;
         if (sidebar.foldersShown() != null) { // a location
-            label = NAME;
+            label = Words.spanish() ? NAME : "Show Folders";
             key = Store.FOLDERS;
         } else {
             GroupView.Kind kind = sidebar.groupsOffered(); // Plug-ins or Packages
             if (kind == null) return; // anything else: Bitwig's own search
-            label = kind.menu;
+            label = kind.menu();
             key = kind.key;
         }
         boolean on = Store.on(key);
