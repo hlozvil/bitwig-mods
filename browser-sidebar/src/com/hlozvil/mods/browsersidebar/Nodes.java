@@ -166,6 +166,7 @@ final class Nodes implements KIt {
     static Wl source(emR path) {
         Object node = path.MRY();
         if (node instanceof Fixed f) return f.source();
+        if (node == Special.PACKAGES) return SideSource.packages();
         if (node instanceof Vendor v) return SideSource.vendor(v.name());
         if (node instanceof GT collection) return collection.tp2();
         if (node instanceof Gt) return VR.lYc();
@@ -186,6 +187,7 @@ final class Nodes implements KIt {
     static boolean holds(emR path, Wl source) {
         if (!(source instanceof SideSource s)) return false;
         Object node = path.MRY();
+        if (node == Special.PACKAGES) return s.isPackages();
         return node instanceof Fixed && fillsLater(node) ? s.isVendor() : node instanceof EX place && s.isIn(place.MJ());
     }
 

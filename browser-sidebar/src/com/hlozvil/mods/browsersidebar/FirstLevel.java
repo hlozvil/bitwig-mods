@@ -7,8 +7,8 @@ import bitwig.obf.omW; // a tree node's children
 import bitwig.obf.pPb; // a list
 
 /**
- * A section in compact mode: its first level, with nothing to open. Packages is left out, since the
- * row itself browses nothing. It has a root of its own, so the tree makes every row again.
+ * A section's first level, with nothing to open: what is inside a row shows in the results beside the
+ * sidebar. It has a root of its own, so the tree makes every row again.
  */
 final class FirstLevel implements KIt {
     private final Object root = new Object();
@@ -16,7 +16,6 @@ final class FirstLevel implements KIt {
 
     FirstLevel(Nodes nodes) {
         rows = new bj((pPb) nodes.FzB(nodes.MRY())); // the root's children
-        rows.cfM(node -> node != Nodes.Special.PACKAGES);
     }
 
     @Override

@@ -4,7 +4,7 @@
     "id": "browser-sidebar",
     "name": "Browser: Categories Sidebar",
     "area": "Browser",
-    "version": "0.4.1",
+    "version": "0.6.0",
     "author": "hlozvil",
     "description": "Ableton-style sidebar for the browser: collections, categories (Bitwig's devices apart from plug-ins, instruments apart from effects) and your folders, with Bitwig's search. Audio clips whose sample is in one of your locations get Show in Browser in their right-click menu. Choose it under Browser view in Settings > Mods",
     "documentation": "readme"
@@ -30,6 +30,12 @@
       "owner": "dWb",
       "name": "HL",
       "descriptor": "(Ldve;)V"
+    },
+    "cCk.cfM": {
+      "kind": "method",
+      "owner": "cCk",
+      "name": "cfM",
+      "descriptor": "(LdKW;LeoV;)V"
     },
     "Vv.cfM": {
       "kind": "method",
@@ -65,6 +71,12 @@
       "name": "TtY",
       "descriptor": "LKm;"
     },
+    "cCV.fJR": {
+      "kind": "field",
+      "owner": "cCV",
+      "name": "fJR",
+      "descriptor": "Z"
+    },
     "cCV.hUR": {
       "kind": "field",
       "owner": "cCV",
@@ -83,6 +95,12 @@
       "name": "wGc",
       "descriptor": "LcDd;"
     },
+    "cCk.lYc": {
+      "kind": "field",
+      "owner": "cCk",
+      "name": "lYc",
+      "descriptor": "LcFq;"
+    },
     "cFV.ERO": {
       "kind": "field",
       "owner": "cFV",
@@ -95,23 +113,41 @@
       "name": "dnz",
       "descriptor": "LcDd;"
     },
+    "cFq.UNj": {
+      "kind": "field",
+      "owner": "cFq",
+      "name": "UNj",
+      "descriptor": "LcDj;"
+    },
     "Fz.init": {
       "kind": "method",
       "owner": "Fz",
       "name": "<init>",
       "descriptor": "()V"
     },
+    "cDj.cfM": {
+      "kind": "method",
+      "owner": "cDj",
+      "name": "cfM",
+      "descriptor": "(Lwt;)Ldve;"
+    },
+    "cFm.cfM": {
+      "kind": "method",
+      "owner": "cFm",
+      "name": "cfM",
+      "descriptor": "(Ljava/util/List;Leoh;)V"
+    },
+    "dCX.qoU": {
+      "kind": "method",
+      "owner": "dCX",
+      "name": "qoU",
+      "descriptor": "(Ljava/lang/Object;)V"
+    },
     "emb.Hnt": {
       "kind": "method",
       "owner": "emb",
       "name": "Hnt",
       "descriptor": "(LemR;)V"
-    },
-    "cCV.fJR": {
-      "kind": "field",
-      "owner": "cCV",
-      "name": "fJR",
-      "descriptor": "Z"
     }
   },
   "hooks": [
@@ -141,6 +177,19 @@
         "method": "addStack",
         "descriptor": "(LdWb;Ldve;)V",
         "args": []
+      }
+    },
+    {
+      "id": "search-menu",
+      "target": "cCk.cfM",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "searchMenu",
+        "descriptor": "(LcCk;LdKW;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
       }
     },
     {
@@ -177,8 +226,13 @@
     "cCV.hUR",
     "cCV.lYc",
     "cCV.wGc",
+    "cCk.lYc",
+    "cDj.cfM",
     "cFV.ERO",
     "cFV.dnz",
+    "cFm.cfM",
+    "cFq.UNj",
+    "dCX.qoU",
     "emb.Hnt"
   ],
   "resources": {

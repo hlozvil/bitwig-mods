@@ -107,9 +107,10 @@ final class Sidebar {
     private final List<Section> sections = new ArrayList<>();
     /** The section titles, and the lines that separate the sections without them. */
     private final List<dve> titles = new ArrayList<>(), lines = new ArrayList<>();
-    private eiy style, compactStyle;
+    private eiy style, flatStyle, compactStyle;
     private dnF padded;
     private FolderView folders;
+    private GroupView groups;
     private boolean compact = Store.width(Store.SIDEBAR, LEAST, MOST, FIRST) < NAMES_LEAST;
     private int moves;
 
@@ -264,6 +265,9 @@ final class Sidebar {
     private dve build() {
         EE library = session.Bpn();
         style = ((Rzi) browser.jl_()).RDJ().TMF(); // the File Browser's tree style
+        flatStyle = style.IwV(); // a copy without arrows: nothing opens in the sidebar
+        flatStyle.MRY(false); // should_have_expand_button
+        flatStyle.MRY(0); // child_indentation
         compactStyle = style.IwV(); // a copy without the space for the arrows
         compactStyle.MRY(false); // should_have_expand_button
         compactStyle.MRY(0); // child_indentation
@@ -359,8 +363,8 @@ final class Sidebar {
         }
 
         void show(boolean compact) {
-            tree.cfM((elG) (compact ? compactStyle : style));
-            shown = compact ? new FirstLevel(nodes) : nodes;
+            tree.cfM((elG) (compact ? compactStyle : flatStyle));
+            shown = new FirstLevel(nodes); // no arrows: what is inside a row shows beside the sidebar
             tree.qoU(shown); // makes the rows again
         }
 
@@ -372,10 +376,7 @@ final class Sidebar {
                     return;
                 }
                 Wl source = Nodes.source(path);
-                if (source == null) { // Packages: opens
-                    if (!shown.Hnt(path.MRY()) && !tree.IwV(path)) tree.TMF(path);
-                    return;
-                }
+                if (source == null) return;
                 if (Nodes.fillsLater(path.MRY())) nodes.opened(path.MRY());
                 browser.Hnt(source); // as a click in All Sources
                 Sidebar.this.follow();
@@ -428,9 +429,25 @@ final class Sidebar {
     /** Locations show their folders while nothing is searched. */
     private void showFolders() {
         try {
+            groups = new GroupView(browser, session);
+        } catch (Throwable t) {
+            Store.LOG.log("the vendors' and packages' folders can't be shown; they show Bitwig's list", t);
+        }
+        try {
             folders = new FolderView(browser, session);
         } catch (Throwable t) {
             Store.LOG.log("the locations' folders can't be shown; they show their files", t);
+            if (groups != null) {
+                Jp followed = session;
+                followed.Hnt(new foz() {
+                    @Override
+                    public void eventOccurred(Object event) {
+                        if (!browser.L_()) Fq.cfM(Sidebar.this::folders);
+                        else Fq.cfM(() -> followed.FzB(this));
+                    }
+                });
+                folders();
+            }
             return;
         }
         WeakReference<Sidebar> self = new WeakReference<>(this);
@@ -447,7 +464,27 @@ final class Sidebar {
     }
 
     private void folders() {
+        if (groups != null) groups.update();
         if (folders != null) folders.update();
+    }
+
+    /** The location's folders shown in this side browser, or null. UI thread. */
+    File foldersShown() {
+        return folders == null ? null : folders.shown();
+    }
+
+    /** The folders the source shown now can be grouped in (vendors, packages), or null. UI thread. */
+    GroupView.Kind groupsOffered() {
+        return groups == null ? null : groups.offered();
+    }
+
+    /** "Mostrar carpetas" changed: every side browser shows its search the new way. UI thread. */
+    static void foldersChanged() {
+        for (var it = BUILT.iterator(); it.hasNext(); ) {
+            Sidebar sidebar = it.next().get();
+            if (sidebar == null || sidebar.browser.L_()) it.remove();
+            else sidebar.folders();
+        }
     }
 
     /** The rows follow the browser's source, whatever sets it (F1-F9, All Sources, a search suggestion, a project). */

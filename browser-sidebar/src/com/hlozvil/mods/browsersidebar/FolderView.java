@@ -3,6 +3,8 @@ package com.hlozvil.mods.browsersidebar;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 
 import com.bitwig.base.geom.IBe; // an orientation
@@ -14,6 +16,8 @@ import bitwig.obf.Jp; // a browser session
 import bitwig.obf.Fq; // the UI thread
 import bitwig.obf.KIt; // a tree's model
 import bitwig.obf.LB; // a library location the user added
+import bitwig.obf.M22; // a query
+import bitwig.obf.Wix; // a set of library sources
 import bitwig.obf.VR; // the source My Library
 import bitwig.obf.Wl; // a browser source
 import bitwig.obf.cCD; // the File Browser's tree panel
@@ -38,8 +42,9 @@ import bitwig.obf.pPb; // a list
  * Bitwig's File Browser starting at that folder, as one tree: the folder as first row, open, with its
  * folders and files below, each folder opening in place. Bitwig's list of the chosen folder's files is
  * hidden; a file chosen in the tree is previewed in the player under it, which takes only its height.
- * Typing in the search field shows the location's matching results as before; an empty search field
- * shows the folders again.
+ * Typing in the search field keeps the tree, as Ableton does: only the files Bitwig's search finds in
+ * the location are left, with the folders they are in, closed. An empty search field shows the whole
+ * tree again.
  */
 final class FolderView {
     /** The stack's widgets: the filters and results, and the File Browser. */
@@ -61,6 +66,14 @@ final class FolderView {
     private int revealTries;
     /** The next row chosen is Show in Browser's: it is selected without being played. */
     private boolean quiet;
+
+    /** While searching, the paths of the files found and of the folders they are in; null otherwise. */
+    private Set<String> found;
+    /** Counts the results' changes, so a burst of them filters the tree once. */
+    private int resultsChanges;
+    /** Counts the searches, so only the last one is shown. */
+    private int searches;
+    private static final long FILTER_WAIT_MS = 80;
 
     /** Folders and files: Bitwig's tree keeps only folders. */
     private static final pCi EVERYTHING = new pCi() {
@@ -85,12 +98,28 @@ final class FolderView {
                 if (shown != null) Fq.cfM(FolderView.this::chosen); // after Bitwig's own listener
             }
         });
+        session.E3().addListener(new foz() { // the search's results changed
+            @Override
+            public void eventOccurred(Object event) {
+                if (shown == null) return;
+                int change = ++resultsChanges;
+                Sidebar.later(FILTER_WAIT_MS, () -> {
+                    if (change == resultsChanges) filter();
+                });
+            }
+        });
         for (dve p = files.RbC(); p != null; p = p.RbC()) { // up to the stack it is in
             if (p instanceof dWf s) {
                 stack = s;
                 break;
             }
         }
+    }
+
+    /** Something is searched and "Mostrar carpetas" is off: Bitwig's list, not the tree. */
+    private boolean listed() {
+        String query = session.JJY();
+        return query != null && !query.isBlank() && !Store.folders();
     }
 
     /** Puts the results' place in step with the browser's source and search. UI thread. */
@@ -109,12 +138,18 @@ final class FolderView {
                     if (!tree.IwV(row)) tree.TMF(row); // open
                     chosen();
                 }
-                String query = session.JJY();
-                stack.Hnt(query == null || query.isBlank() ? FILES : RESULTS);
+                if (listed()) {
+                    searches++; // a tree search on its way is not wanted any more
+                    stack.Hnt(RESULTS); // Bitwig's list of what it found
+                } else {
+                    stack.Hnt(FILES); // the tree, searching or not
+                    filter();
+                }
             } else if (shown != null) { // back to Bitwig's File Browser and results
                 tree.qoU(bitwigs);
                 tree.wGc(false); // as Bitwig has it
                 shown = null;
+                found = null;
                 oneTree(false);
                 stack.Hnt(browser.Ai() ? FILES : browser.mas() ? REKORDBOX : RESULTS);
             }
@@ -123,8 +158,92 @@ final class FolderView {
         }
     }
 
+    /**
+     * While something is searched, the tree keeps only what Bitwig's search found in the location and the
+     * folders on the way to it; with nothing searched, everything. UI thread.
+     */
+    private void filter() {
+        try {
+            if (shown == null || browser.L_() || listed()) return;
+            String query = session.JJY();
+            int run = ++searches;
+            if (query == null || query.isBlank()) {
+                if (found != null) {
+                    found = null;
+                    tree.cfM(EVERYTHING);
+                }
+                return;
+            }
+            // The browser's own query (the words, the filters and the location), run over the whole
+            // library as the browser runs it: its list of results only keeps the first 3000.
+            Wix sources = session.MJs();
+            M22 everything = session.tSS();
+            EE library = session.Bpn();
+            File folder = shown;
+            library.cfM(() -> {
+                PathCollector collected = new PathCollector();
+                try {
+                    sources.cfM(everything, collected);
+                } catch (Throwable t) {
+                    Store.LOG.log("searching the location failed", t);
+                    return;
+                }
+                Fq.cfM(() -> {
+                    if (run == searches && folder.equals(shown)) show(query, collected.files);
+                });
+            });
+        } catch (Throwable t) {
+            Store.LOG.log("filtering the tree failed", t);
+        }
+    }
+
+    /** Keeps in the tree the files found and the folders they are in. UI thread. */
+    private void show(String query, List<File> files) {
+        try {
+            if (shown == null || browser.L_()) return;
+            Set<String> keep = new HashSet<>();
+            Path rootPath = shown.toPath().toAbsolutePath().normalize(), rootReal = null;
+            keep.add(rootPath.toString());
+            int inside = 0;
+            for (File file : files) {
+                Path path = file.toPath().toAbsolutePath().normalize();
+                if (!path.startsWith(rootPath)) { // the library may know it by another way to the same place
+                    if (rootReal == null) rootReal = real(shown);
+                    Path real = real(file);
+                    if (!real.startsWith(rootReal)) continue;
+                    path = rootPath.resolve(rootReal.relativize(real));
+                }
+                inside++;
+                for (Path at = path; at != null && keep.add(at.toString()) && !at.equals(rootPath); at = at.getParent()) {
+                    // the file and the folders above it, up to one already kept
+                }
+            }
+            if (keep.equals(found)) return;
+            found = keep;
+            tree.cfM(new Found(keep)); // a new filter: the tree filters its rows again
+            Store.LOG.log("search \"" + query + "\": " + inside + " of " + files.size() + " files in " + shown);
+        } catch (Throwable t) {
+            Store.LOG.log("filtering the tree failed", t);
+        }
+    }
+
+    /** Keeps the rows whose file or folder is one of the paths. */
+    private static final class Found implements pCi {
+        private final Set<String> keep;
+
+        Found(Set<String> keep) {
+            this.keep = keep;
+        }
+
+        @Override
+        public boolean accepts(Object node) {
+            return !(node instanceof File file) || keep.contains(file.toPath().toAbsolutePath().normalize().toString());
+        }
+    }
+
     /** Bitwig's File Browser as one tree of folders and files, or as Bitwig has it. */
     private void oneTree(boolean on) {
+        found = null;
         tree.cfM(on ? EVERYTHING : cCD.FzB); // the tree's filter: Bitwig's keeps folders only
         files.lYc.t_(!on); // the list of the chosen folder's files
         if (on) {

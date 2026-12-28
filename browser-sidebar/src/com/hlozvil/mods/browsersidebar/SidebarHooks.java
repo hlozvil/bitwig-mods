@@ -5,7 +5,9 @@ import com.bitwig.flt.document.core.iface.pHd; // a document (a project)
 import bitwig.obf.Jp; // a browser session
 import bitwig.obf.Vu; // one of Bitwig's built-in browser sources
 import bitwig.obf.Vv; // the registry of built-in sources
+import bitwig.obf.cCk; // a browser with a search field
 import bitwig.obf.cFV; // the side browser
+import bitwig.obf.dKW; // a menu
 import bitwig.obf.dWb; // a row or column of widgets
 import bitwig.obf.dve; // a widget
 
@@ -54,6 +56,16 @@ public final class SidebarHooks {
             }
         }
         column.HL(row); // add the row
+    }
+
+    /** The magnifier's menu of a browser's search field gets its sort and settings items. */
+    @Hook(target = cCk.class, method = "cfM(LdKW;LeoV;)V", at = At.BEFORE_RETURN, id = "search-menu")
+    public static void searchMenu(@This cCk field, @Arg(0) dKW menu) {
+        try {
+            if (field instanceof cFV browser) SearchMenu.add(browser, menu);
+        } catch (Throwable t) {
+            Store.LOG.log("adding \"" + SearchMenu.NAME + "\" to the search menu failed", t);
+        }
     }
 
     /** The name a source is looked up by (a project's saved source being restored). */

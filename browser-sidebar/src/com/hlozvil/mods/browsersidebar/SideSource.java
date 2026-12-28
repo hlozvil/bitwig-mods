@@ -16,6 +16,7 @@ import bitwig.obf.LIX; // the query for what is below a folder
 import bitwig.obf.M22; // a query
 import bitwig.obf.OO; // the query that leaves out redundant plug-ins
 import bitwig.obf.Or; // the query for a device type
+import bitwig.obf.Hv; // the place of the installed packages
 import bitwig.obf.Ou; // the query for a device's vendor
 import bitwig.obf.Vu; // one of Bitwig's built-in sources
 import bitwig.obf.Wo; // a source group
@@ -35,6 +36,7 @@ import bitwig.obf.ztR; // a set of enum constants
  */
 @SuppressWarnings("rawtypes")
 final class SideSource extends Vu {
+    private static final String PACKAGES = "hlozvil_packages";
     private static final String DEVICES = "hlozvil_devices:", CLIPS = "hlozvil_clips", VENDOR = "hlozvil_vendor:", FOLDER = "hlozvil_folder:";
     private static final char REST = '|'; // between a location's folder and the folder inside it
 
@@ -78,6 +80,18 @@ final class SideSource extends Vu {
                 ztR.cfM(qD.IwV), null, Jp::JqA, null));
     }
 
+    /** Everything in the installed packages. */
+    static SideSource packages() {
+        return MADE.computeIfAbsent(PACKAGES, id -> new SideSource(id, "packages",
+                new sO3(Words.of("source_browser", "packages", "Packages")), () -> Words.of("source_browser", "packages", "Packages"),
+                ztR.cfM(qD.class), // every kind
+                null, Jp::JqA, null));
+    }
+
+    boolean isPackages() {
+        return id.equals(PACKAGES);
+    }
+
     static SideSource vendor(String name) {
         return MADE.computeIfAbsent(VENDOR + name, id -> new SideSource(id, "plugins", new sO3(name), () -> name,
                 ztR.cfM(qD.MRY), // plug-ins
@@ -99,6 +113,7 @@ final class SideSource extends Vu {
         for (Nodes.Fixed row : Nodes.categories()) {
             if (row.source() instanceof SideSource s && s.id.equals(name)) return s;
         }
+        if (name.equals(PACKAGES)) return packages();
         if (name.startsWith(VENDOR)) return vendor(name.substring(VENDOR.length()));
         if (name.startsWith(FOLDER)) {
             int rest = name.lastIndexOf(REST);
@@ -163,6 +178,7 @@ final class SideSource extends Vu {
 
     @Override
     public boolean cfM(EX place) { // the places it looks in
+        if (isPackages()) return place instanceof Hv; // the packages' place
         return root == null || root.equals(place.MJ());
     }
 

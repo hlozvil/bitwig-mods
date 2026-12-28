@@ -14,6 +14,22 @@ final class Store {
     private Store() {
     }
 
+    /** Whether a search in a location keeps its folders ("Mostrar carpetas"), or lists what it finds. */
+    static final String FOLDERS = "search.folders";
+
+    static boolean folders() {
+        return on(FOLDERS);
+    }
+
+    /** A choice of the magnifier's menu: on unless the user turned it off. */
+    static boolean on(String key) {
+        return !"false".equals(SETTINGS.get(key, "true"));
+    }
+
+    static void on(String key, boolean on) {
+        SETTINGS.put(key, String.valueOf(on));
+    }
+
     static long width(String key, long min, long max, long otherwise) {
         try {
             long stored = Math.round(Double.parseDouble(SETTINGS.get(key, "")));

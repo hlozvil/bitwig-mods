@@ -21,9 +21,11 @@ Settings → **Mods** → **Browser** → **Browser view: Categories Sidebar**. 
   - **Everything**
   - **Instruments, Audio FX, Note FX:** Bitwig's own devices of that type, then their presets. No plug-ins.
   - **Modulators**
-  - **Plug-ins:** only plug-ins. Open the row to see them by vendor.
+  - **Plug-ins:** only plug-ins, on the right in a folder for each vendor (see below).
   - **Presets, Clips, Samples, Multisamples, Wavetables, Impulses, Curves, Templates.** Clips has clips only; Bitwig's own also has every sample.
-- **Locations:** Packages (open it for each installed package), My Library and the folders you added, each opening into its subfolders, Bitwig's File Browser, and **Add Location...**. Right-click a folder you added to remove it.
+- **Locations:** Packages (on the right in a folder for each installed package), My Library and the folders you added (their folders on the right), Bitwig's File Browser, and **Add Location...**. Right-click a folder you added to remove it.
+
+No row opens in the sidebar: what is inside a row shows on the right, as in Ableton.
 
 Searching looks inside the selected row. Choosing a row works as choosing a source in Bitwig: Quick Sources shortcuts, All Sources and search suggestions still work, and the sidebar follows them.
 
@@ -33,7 +35,11 @@ The Quick Sources toolbar and the source header are hidden, since the sidebar re
 
 ## Locations
 
-Choosing My Library, a folder you added or a folder inside one shows it on the right as one tree, as Ableton's Places do: its folders and files, each folder opening in place. Choosing a file previews it in the player under the tree, and plays it when Bitwig's Auto-play is on. Type in the search field to search the location; clear it to see the folders again.
+Choosing My Library, a folder you added or a folder inside one shows it on the right as one tree, as Ableton's Places do: its folders and files, each folder opening in place. Choosing a file previews it in the player under the tree, and plays it when Bitwig's Auto-play is on. Typing in the search field keeps the tree, as Ableton does: it only has the files Bitwig's search finds in the location, and the folders they are in, closed for you to open. Clear the search field to see the whole tree again. To get Bitwig's flat list of results instead, untick "Mostrar carpetas" in the magnifier's menu, next to the search field; the choice is kept. (These three menu entries are in Spanish for now.) Searches outside the locations are always Bitwig's own.
+
+## Vendors and packages
+
+Plug-ins shows a folder for each vendor, and Packages a folder for each installed package, closed for you to open, as Ableton does. The rows inside are Bitwig's own: drag them, double-click them and right-click them as in Bitwig's list. Bitwig's search and filters choose what is in the folders, and a folder with nothing found isn't shown. To get Bitwig's list with everything mixed instead, untick **Mostrar fabricantes** or **Mostrar paquetes** in the magnifier's menu; the choice is kept.
 
 ## Show in Browser
 
@@ -45,7 +51,7 @@ Bitwig's player is in its details pane, under the results. If another mod hides 
 
 ## Width
 
-**Compact mode:** drag the divider to the left until the names go. Only the icons stay, without arrows or anything to open, and a row's name shows when the pointer rests on its icon. Packages is left out, since it only opens. A folder or vendor chosen before stays chosen, and its location or Plug-ins is the selected icon. Drag the divider to the right to get the names back.
+**Compact mode:** drag the divider to the left until the names go. Only the icons stay, and a row's name shows when the pointer rests on its icon. Drag the divider to the right to get the names back.
 
 Drag the divider for the sidebar, and the panel's edge for the results. Both widths are kept between launches; a panel width saved in a project wins. In Bitwig's File Browser the search field is hidden, as in Bitwig.
 
