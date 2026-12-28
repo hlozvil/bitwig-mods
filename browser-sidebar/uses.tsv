@@ -19,10 +19,12 @@ C	JA
 C	Jp
 C	KIt
 C	Km
+C	KrI
 C	LB
 C	LIX
 C	LJt
 C	M22
+C	MoT
 C	Ngc
 C	OO
 C	Or
@@ -58,12 +60,15 @@ C	Wl
 C	Wo
 C	XEs
 C	XIF
+C	Ydr
 C	aBW
 C	aCU
 C	akZ
+C	atN
 C	bbh
 C	big
 C	bj
+C	bkF
 C	c2W
 C	cBP
 C	cCA
@@ -78,6 +83,7 @@ C	cFq
 C	com/bitwig/base/geom/IBe
 C	com/bitwig/base/io/z2y
 C	com/bitwig/flt/app/CHR
+C	com/bitwig/flt/document/core/master/WzZ
 C	com/bitwig/flt/document/core/master/qjn
 C	com/bitwig/flt/packaging/core/gJi
 C	com/bitwig/flt/packaging/manager/BZG
@@ -93,6 +99,7 @@ C	com/bitwig/ramona/core/brd
 C	dCS
 C	dJV
 C	dKW
+C	dKa
 C	dKj
 C	dSK
 C	dTA
@@ -154,6 +161,7 @@ C	sTA
 C	svm
 C	tn
 C	ui
+C	uj
 C	vE
 C	vjp
 C	voN
@@ -288,6 +296,7 @@ M	XEs	<init>	()V	XEs
 M	XEs	IwV	(Ljava/lang/Object;)V	XEs
 M	XEs	cfM	(LpPb;)V	XEs
 M	XIF	bJ_	()Ljava/util/List;	XIF
+M	Ydr	eej	()Lcom/bitwig/flt/document/core/master/WzZ;	vie
 M	aBW	E3	(Ljava/lang/Class;)Ljava/util/List;	dve
 M	aBW	cfM	(LdmX;)LdmQ;	dve
 M	aCU	FFu	()I	dVC
@@ -304,12 +313,14 @@ M	aCU	eLY	(J)J	dve
 M	aCU	iHb	(Lfoz;)V	dVC
 M	aCU	qFI	()LdVx;	dVC
 M	akZ	uWE	()D	ala
+M	atN	Guv	()LKrI;	atU
 M	bbh	cfM	(Ljava/lang/Object;)Ljava/lang/String;	bbh
 M	big	UNj	()LICh;	big
 M	bj	<init>	(LpPb;)V	bj
 M	bj	TMF	()V	bj
 M	bj	cfM	(Ljava/util/Comparator;)V	bj
 M	bj	cfM	(LpCi;)V	bj
+M	bkF	cfM	(LdKW;LMoT;Z)LdKj;	bmf
 M	c2W	cfM	(I)Ljava/lang/String;	c2W
 M	cBP	cfM	(LSbG;)Z	cBP
 M	cCA	MRY	()LcCA;	cCA
@@ -337,6 +348,7 @@ M	com/bitwig/flt/app/CHR	BDm	()Lcom/bitwig/flt/packaging/manager/BZG;	com/bitwig
 M	com/bitwig/flt/app/CHR	Bpn	()Ljava/io/File;	com/bitwig/flt/app/CHR
 M	com/bitwig/flt/app/CHR	Grk	()Lcom/bitwig/flt/app/CHR;	com/bitwig/flt/app/CHR
 M	com/bitwig/flt/app/CHR	hDc	()Lcom/bitwig/flt/prefs/dWm;	com/bitwig/flt/app/CHR
+M	com/bitwig/flt/document/core/master/WzZ	E1b	()Lcom/bitwig/flt/document/core/master/qjn;	com/bitwig/flt/document/core/master/TIh
 M	com/bitwig/flt/document/core/master/qjn	LaE	()Ljava/io/File;	com/bitwig/flt/document/core/master/oxY
 M	com/bitwig/flt/packaging/core/gJi	MRY	()Ljava/lang/String;	com/bitwig/flt/packaging/core/gJi
 M	com/bitwig/flt/packaging/core/gJi	cfM	()Ljava/lang/String;	com/bitwig/flt/packaging/core/gJi
@@ -353,6 +365,8 @@ M	com/bitwig/flt/widget/theme/Rzi	RDJ	()Lcom/bitwig/flt/widget/theme/gJi;	com/bi
 M	com/bitwig/flt/widget/theme/gJi	TMF	()Leiy;	com/bitwig/flt/widget/theme/rsB
 M	com/bitwig/ramona/core/CbE	setValue	(Ljava/lang/Object;)V	com/bitwig/ramona/core/CbE
 M	dCS	qoU	(Ljava/lang/Object;)V	dCX
+M	dKW	ELS	()V	dKW
+M	dKW	cfM	(Ljava/lang/String;Ljava/lang/Runnable;)LdKa;	dKW
 M	dKW	cfM	(Ljava/lang/String;Ljava/lang/Runnable;LAQw;)LdKj;	dKW
 M	dSK	FFu	()LdTA;	dTn
 M	dSK	MRY	(Ldve;)LdSK;	dSK
@@ -471,6 +485,7 @@ M	ruA	MRY	()J	ruA
 M	ruA	cfM	()J	ruA
 M	ruA	cfM	(J)J	ruA
 M	sO3	<init>	(Ljava/lang/String;)V	sO3
+M	uj	eej	()Lcom/bitwig/flt/document/core/master/WzZ;	vie
 M	vE	qoU	()Ljava/lang/String;	vE
 M	vjp	<init>	(Ljava/lang/String;)V	vjp
 M	voN	cfM	()Ljava/lang/String;	voN

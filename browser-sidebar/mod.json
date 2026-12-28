@@ -4,7 +4,7 @@
     "id": "browser-sidebar",
     "name": "Browser: Categories Sidebar",
     "area": "Browser",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "author": "hlozvil",
     "description": "Ableton-style sidebar for the browser: collections, categories (Bitwig's devices apart from plug-ins, instruments apart from effects) and your folders, with Bitwig's search. Audio clips whose sample is in one of your locations get Show in Browser in their right-click menu. Choose it under Browser view in Settings > Mods",
     "documentation": "readme"
@@ -30,6 +30,24 @@
       "owner": "dWb",
       "name": "HL",
       "descriptor": "(Ldve;)V"
+    },
+    "bkF.cfM": {
+      "kind": "method",
+      "owner": "bkF",
+      "name": "cfM",
+      "descriptor": "(LdKW;Ldve;Lbig;LkbG;)V"
+    },
+    "bkF.cfM-2": {
+      "kind": "method",
+      "owner": "bkF",
+      "name": "cfM",
+      "descriptor": "(LdKW;LMoT;Z)LdKj;"
+    },
+    "atN.cfM": {
+      "kind": "method",
+      "owner": "atN",
+      "name": "cfM",
+      "descriptor": "(LdKW;DDLeoV;)V"
     },
     "cCk.cfM": {
       "kind": "method",
@@ -177,6 +195,59 @@
         "method": "addStack",
         "descriptor": "(LdWb;Ldve;)V",
         "args": []
+      }
+    },
+    {
+      "id": "clip-menu-start",
+      "target": "bkF.cfM",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "clipMenuStart",
+        "descriptor": "(Ldve;Lbig;)V",
+        "args": [
+          "arg2",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "clip-menu-end",
+      "target": "bkF.cfM",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "clipMenuEnd",
+        "descriptor": "(Ldve;)V",
+        "args": [
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "clip-menu-muted",
+      "target": "bkF.cfM",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "bkF.cfM-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "clipMenuMuted",
+        "descriptor": "(LdKW;LMoT;Z)LdKj;",
+        "args": []
+      }
+    },
+    {
+      "id": "sample-menu",
+      "target": "atN.cfM",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "sampleMenu",
+        "descriptor": "(LatN;LdKW;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
       }
     },
     {

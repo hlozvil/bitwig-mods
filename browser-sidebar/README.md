@@ -43,7 +43,11 @@ Plug-ins shows a folder for each vendor, and Packages a folder for each installe
 
 ## Show in Browser
 
-Right-click an audio clip in the arranger, or an audio event in the editor: if its sample is inside My Library or one of the folders you added, the menu has **Show in Browser** (**Mostrar en el navegador** when Bitwig runs in Spanish). It opens the Browser panel if it is hidden, chooses that location in the sidebar, clears the search field and opens the location's tree down to the sample, selected and as near the middle of the list as it can scroll, as Ableton does. The sample goes to the player without playing. A sample anywhere else (the Desktop, say) has no such row. Needs **Framework: Actions and Menus** (`action-menu-composition-framework`) 0.8.0-dev.1 or later.
+Right-click an audio clip in the arranger, or an audio event in the editor: if its sample is inside My Library or one of the folders you added, the menu has **Show in Browser** (**Mostrar en el navegador** when Bitwig runs in Spanish). It opens the Browser panel if it is hidden, chooses that location in the sidebar, clears the search field and opens the location's tree down to the sample, selected and as near the middle of the list as it can scroll, as Ableton does. The sample goes to the player without playing. A sample anywhere else (the Desktop, say) has no such row.
+
+The waveform of Bitwig's **Sampler** (Single and Sliced), also inside a Drum Machine, has the same row at the top of its right-click menu, for your own samples in those locations. Multisamples and the sounds of Bitwig's packages don't have it.
+
+The rows for audio events need **Framework: Actions and Menus** (`action-menu-composition-framework`) 0.8.0-dev.1 or later.
 
 ## The player
 

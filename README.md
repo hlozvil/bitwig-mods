@@ -24,7 +24,7 @@ Add only the lists you want: a Themes source alone gives you the theme and nothi
 | --- | --- |
 | [Devices: Title Bar on Top](device-header-top) | Ableton-style device title bars: on top while a device is expanded, down its left side while it is collapsed. |
 | [Arranger: Pinned Master Track](arranger-master-pinned) | Ableton-style master track: always visible at the bottom of the arranger while the other tracks scroll above it. |
-| [Browser: Categories Sidebar](browser-sidebar) | Ableton-style browser sidebar (Collections, Categories, Locations): locations as one folder tree, plug-ins by vendor and packages in folders, searches that keep the folders, and Show in Browser on audio clips. |
+| [Browser: Categories Sidebar](browser-sidebar) | Ableton-style browser sidebar (Collections, Categories, Locations): locations as one folder tree, plug-ins by vendor and packages in folders, searches that keep the folders, and Show in Browser on audio clips and Sampler samples. |
 
 ### Devices: Title Bar on Top
 
@@ -60,7 +60,7 @@ Disabling the mod restores Bitwig's original layout. Mod ID: `arranger-master-pi
 - Searching a location keeps the tree, with only the folders that have something found, closed for you to open.
 - Plug-ins shows a folder for each vendor and Packages a folder for each package. Drag, double-click and right-click the rows inside as in Bitwig's list.
 - Each of these can go back to Bitwig's flat list from the magnifier's menu beside the search field.
-- **Show in Browser:** right-click an audio clip or event whose sample is in My Library or one of your folders, and the browser goes to that location with the tree open down to the sample, selected and centred.
+- **Show in Browser:** right-click an audio clip or event, or the waveform of a Sampler, whose sample is in My Library or one of your folders, and the browser goes to that location with the tree open down to the sample, selected and centred.
 - Drag the divider to the left for a compact sidebar with icons only.
 
 Turn it on in Settings → **Mods** → **Browser** → **Browser view: Categories Sidebar**. Needs Patchbay's **Framework: Browser** and **Framework: Actions and Menus**. Mod ID: `browser-sidebar`. Download: [Releases](https://github.com/hlozvil/bitwig-mods/releases).
